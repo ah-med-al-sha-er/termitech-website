@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+
+/** Detail pages: a slim bar under the header with the way back up to the list. */
+interface Props {
+  back: { label: string; href: string };
+  /** Accessible name for the bar, unique on the page (e.g. "Back to services"). */
+  label: string;
+}
+const { back, label } = Astro.props;
+---
+
+<nav class="subnav" aria-label={label}>
+  <div class="wrap">
+    <a href={back.href}>
+      <Icon name="arrow" size={18} class="subnav__icon" />
+      <span>{back.label}</span>
+    </a>
+  </div>
+</nav>
+
+<style>
+  .subnav {
+    border-block-end: var(--hairline);
+    background: var(--paper-2);
+  }
+  .subnav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+  }
+  .subnav a:hover {
+    color: var(--ink);
+  }
+  .subnav :global(.subnav__icon) {
+    color: var(--red);
+    transform: scaleX(-1);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .subnav a:hover :global(.subnav__icon) {
+    transform: scaleX(-1) translateX(3px);
+  }
+  :global([dir='rtl']) .subnav :global(.subnav__icon) {
+    transform: none;
+  }
+  :global([dir='rtl']) .subnav a:hover :global(.subnav__icon) {
+    transform: translateX(-3px);
+  }
+</style>

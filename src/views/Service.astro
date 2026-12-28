@@ -1,0 +1,450 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SubNav from '../components/SubNav.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Plate from '../components/Plate.astro';
+import Icon from '../components/Icon.astro';
+import Diagram from '../components/Diagram.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, t, type Lang } from '../i18n';
+import { SITE_URL } from '../config/site';
+import { SERVICES, type Service } from '../data/services';
+import { PESTS } from '../data/pests';
+import { waServiceHref } from '../lib/contact';
+import { breadcrumbSchema, providerNode } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+  service: Service;
+}
+const { lang, service: s } = Astro.props;
+const u = t(lang);
+const name = s.name[lang];
+const route = `/services/${s.slug}/`;
+const pests = s.pests.map((slug) => PESTS.find((p) => p.slug === slug)!).filter(Boolean);
+const signs = pests.flatMap((p) => p.signs[lang].slice(0, pests.length > 1 ? 2 : 4).map((x) => ({ text: x, pest: p })));
+/** Services people usually need together. */
+const RELATED: Record<string, string[]> = {
+  'termite-control': ['general-pest-control', 'rodent-control'],
+  'general-pest-control': ['bed-bug-treatment', 'rodent-control'],
+  'bed-bug-treatment': ['general-pest-control', 'cleaning-disinfection'],
+  'flying-insect-control': ['general-pest-control', 'cleaning-disinfection'],
+  'rodent-control': ['general-pest-control', 'snake-lizard-control'],
+  'snake-lizard-control': ['rodent-control', 'general-pest-control'],
+  'bee-wasp-removal': ['bird-control', 'flying-insect-control'],
+  'bird-control': ['stray-cat-control', 'cleaning-disinfection'],
+  'stray-cat-control': ['bird-control', 'rodent-control'],
+  'cleaning-disinfection': ['general-pest-control', 'bed-bug-treatment'],
+};
+const related = (RELATED[s.slug] ?? []).map((slug) => SERVICES.find((x) => x.slug === slug)!).filter(Boolean);
+const isTermite = s.slug === 'termite-control';
+const pest0 = pests[0];
+
+const c = {
+  en: {
+    how: 'How it works',
+    before: 'Before your visit',
+    safety: 'Safety',
+    faq: 'Common questions',
+    pre: {
+      title: 'Before construction',
+      lead: 'We treat the soil at each stage of construction to form a continuous barrier beneath and around the building. A warranty certificate is issued on completion.',
+    },
+    post: {
+      title: 'After construction',
+      lead: 'We first find where termites are active, from signs such as mud tubes and damaged timber. We then drill small holes through the floor along the affected walls, inject termiticide into the soil to reach the colony, and come back to check the result.',
+    },
+    plateLabel: (n: string) => `Specimen drawing: ${n}`,
+    waAbout: 'WhatsApp us',
+  },
+  ar: {
+    how: 'طريقة العمل',
+    before: 'قبل زيارتنا',
+    safety: 'السلامة',
+    faq: 'أسئلة شائعة',
+    pre: {
+      title: 'قبل البناء',
+      lead: 'نعالج التربة في كل مرحلة من مراحل البناء لتكوين حاجز متصل أسفل المبنى وحوله، ونصدر شهادة ضمان عند الانتهاء.',
+    },
+    post: {
+      title: 'بعد البناء',
+      lead: 'نحدد أولاً أماكن نشاط النمل الأبيض من علامات مثل الأنابيب الطينية والأخشاب المتضررة، ثم نُحدث ثقوباً صغيرة في الأرضية على امتداد الجدران المصابة، ونحقن مبيد النمل الأبيض في التربة ليصل إلى المستعمرة، ونعود بعد ذلك للتحقق من النتيجة.',
+    },
+    plateLabel: (n: string) => `رسم توضيحي: ${n}`,
+    waAbout: 'راسلنا عبر واتساب',
+  },
+}[lang];
+
+const longTitle = lang === 'ar' ? `${name} في دبي وأبوظبي والشارقة | تيرميتك` : `${name} in Dubai, Abu Dhabi and Sharjah | Termitech`;
+const title = longTitle.length <= 62 ? longTitle : lang === 'ar' ? `${name} في الإمارات | تيرميتك` : `${name} in the UAE | Termitech`;
+/** Meta description: the intro, cut at a sentence end to stay within about 160 characters. */
+const intro = s.meta?.[lang] ?? s.intro[lang];
+const description = intro.length <= 160 ? intro : intro.slice(0, intro.lastIndexOf('.', 158) + 1) || intro;
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description: s.intro[lang],
+  serviceType: s.name.en,
+  provider: providerNode(lang),
+  areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+  url: new URL(href(lang, route), SITE_URL).href,
+};
+---
+
+<Base
+  lang={lang}
+  route={route}
+  title={title}
+  description={description}
+  jsonLd={[
+    serviceLd,
+    breadcrumbSchema([
+      { name: u.nav.home, path: href(lang, '/') },
+      { name: u.nav.services, path: href(lang, '/services/') },
+      { name, path: href(lang, route) },
+    ]),
+  ]}
+>
+  <SubNav back={{ label: u.back.services, href: href(lang, '/services/') }} label={lang === 'ar' ? 'العودة إلى الخدمات' : 'Back to services'} />
+  <PageHead title={name} lead={s.intro[lang]} vtTitle>
+    <div class="cluster head-cta">
+      <a class="btn" href={`${href(lang, '/contact/')}?service=${s.slug}#request`}>
+        {u.cta.book}
+        <Icon name="arrow" class="flip-rtl" />
+      </a>
+      <a class="btn btn--ghost" href={waServiceHref(lang, name)} target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" />
+        {c.waAbout}
+      </a>
+    </div>
+    <p class="head-note">
+      <Icon name="clipboard" size={18} />
+      <span>{u.quote}</span>
+    </p>
+    <div slot="aside">
+      {
+        s.specimen ? (
+          <Plate
+            specimen={s.specimen}
+            name={pest0?.name[lang]}
+            latin={pest0?.latin}
+            label={c.plateLabel(pest0?.name[lang] ?? name)}
+            markers={!!pest0 && pest0.id[lang].length > 0}
+          />
+        ) : (
+          <div class="icon-plate" aria-hidden="true">
+            <Icon name={s.icon} size={120} />
+          </div>
+        )
+      }
+    </div>
+  </PageHead>
+
+  {s.method.length > 0 && (
+  <section class="section" aria-labelledby="how">
+    <div class="wrap">
+      <SectionHead title={c.how} id="how" />
+      <ol class="method" role="list">
+        {
+          s.method.map((m, i) => (
+            <li>
+              <h3 class="h4">
+                <span class="step-n">{i + 1}</span>
+                {m.title[lang]}
+              </h3>
+              <p class="muted">{m.text[lang]}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  )}
+
+  {
+    isTermite && (
+      <>
+        <section class="section band-white" id="pre-construction" aria-labelledby="pre-title">
+          <div class="wrap diagram-row">
+            <SectionHead title={c.pre.title} lead={c.pre.lead} id="pre-title" />
+            <Diagram name="pre-construction" lang={lang} />
+          </div>
+        </section>
+        <section class="section" id="post-construction" aria-labelledby="post-title">
+          <div class="wrap diagram-row">
+            <SectionHead title={c.post.title} lead={c.post.lead} id="post-title" />
+            <Diagram name="post-construction" lang={lang} />
+          </div>
+        </section>
+      </>
+    )
+  }
+
+  <section class:list={['section', isTermite ? 'band-2' : 'band-white']} aria-label={u.signs}>
+    <div class="wrap info">
+      {
+        signs.length > 0 && (
+          <div class="info__col">
+            <h2 class="h4 info__h">{u.signs}</h2>
+            <ul class="checks" role="list">
+              {signs.map((x) => (
+                <li>
+                  <Icon name="search" size={18} />
+                  <span>{x.text}</span>
+                </li>
+              ))}
+            </ul>
+            {pests.map((pp) => (
+              <a class="link-arrow info__link" href={href(lang, `/guide/${pp.slug}/`)}>
+                <span>{u.inGuide(pp.name[lang])}</span>
+                <Icon name="arrow" class="flip-rtl" />
+              </a>
+            ))}
+          </div>
+        )
+      }
+      <div class="info__col">
+        <h2 class="h4 info__h">{c.before}</h2>
+        <ul class="checks" role="list">
+          {
+            s.prep[lang].map((x) => (
+              <li>
+                <Icon name="check" size={18} />
+                <span>{x}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {
+        s.safety && (
+          <aside class="safety" aria-label={c.safety}>
+            <Icon name="shield" size={24} />
+            <div>
+              <h2 class="h4">{c.safety}</h2>
+              <p>{s.safety[lang]}</p>
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    s.faq && (
+      <section class="section" aria-label={c.faq}>
+        <div class="wrap qa">
+          {s.faq.map((f) => (
+            <div>
+              <h2 class="h3">{f.q[lang]}</h2>
+              <p class="muted">{f.a[lang]}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section band-2" aria-labelledby="related">
+    <div class="wrap">
+      <h2 class="h3" id="related">{u.related}</h2>
+      <ul class="related" role="list">
+        {
+          related.map((r) => (
+            <li>
+              <a class="tap tap--wide" href={href(lang, `/services/${r.slug}/`)}>
+                <Icon name={r.icon} size={26} />
+                <span class="h4">{r.name[lang]}</span>
+                <span class="muted small">{r.short[lang]}</span>
+                <Icon name="arrow" class="flip-rtl go" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} specimen={s.specimen} waText={lang === 'ar' ? `مرحباً تيرميتك، أود الحصول على عرض سعر لخدمة: ${name}.` : `Hello Termitech, I'd like a quote for ${name}.`} />
+</Base>
+
+<style>
+  .head-cta {
+    margin-block-start: var(--space-l);
+  }
+  .head-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-block-start: var(--space-m);
+    max-width: 34rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .head-note :global(svg) {
+    flex: none;
+    color: var(--red);
+    margin-block-start: 0.15rem;
+  }
+  .icon-plate {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background-color: var(--white);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: var(--hairline);
+  }
+  .icon-plate :global(svg) {
+    width: 45%;
+    height: auto;
+    stroke-width: 0.9;
+  }
+
+  .method {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .method li {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--ink);
+  }
+  .method h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  @media (min-width: 48rem) {
+    .method {
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    }
+  }
+
+  .diagram-row {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .diagram-row {
+      grid-template-columns: 0.6fr 1.4fr;
+      gap: var(--space-2xl);
+    }
+  }
+
+  .info {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .info__h {
+    margin-block-end: var(--space-m);
+    padding-block-end: var(--space-xs);
+    border-block-end: 1px solid var(--ink);
+  }
+  .checks {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .checks li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+  }
+  .checks :global(svg) {
+    flex: none;
+    color: var(--red);
+    margin-block-start: 0.25rem;
+  }
+  .info__link {
+    margin-block-start: var(--space-m);
+    margin-inline-end: var(--space-m);
+  }
+  .safety {
+    display: flex;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    background: var(--red-tint);
+    border-inline-start: 3px solid var(--red);
+  }
+  .safety :global(svg) {
+    flex: none;
+    color: var(--red);
+  }
+  .safety p {
+    margin-block-start: 0.4rem;
+  }
+  @media (min-width: 56rem) {
+    .info {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+    }
+    .safety {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .qa {
+    display: grid;
+    gap: var(--space-xl) var(--space-2xl);
+  }
+  .qa > div {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 40rem;
+  }
+  @media (min-width: 64rem) {
+    .qa {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .related {
+    display: grid;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+  }
+  .related a {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    height: 100%;
+    padding: var(--space-l);
+    padding-inline-end: calc(var(--space-l) + 1.5rem);
+    background: var(--paper);
+    border: var(--hairline);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .related a:hover {
+    border-color: var(--ink);
+    background: var(--white);
+  }
+  .related :global(.go) {
+    position: absolute;
+    top: var(--space-l);
+    inset-inline-end: var(--space-m);
+    color: var(--red);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .related a:hover :global(.go) {
+    transform: translateX(4px);
+  }
+  :global([dir='rtl']) .related a:hover :global(.go) {
+    transform: translateX(-4px) scaleX(-1);
+  }
+  @media (min-width: 56rem) {
+    .related {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 56rem;
+    }
+  }
+</style>

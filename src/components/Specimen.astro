@@ -1,0 +1,21 @@
+---
+import { SPECIMENS, type SpecimenName } from '../data/specimens';
+
+interface Props {
+  name: SpecimenName;
+  /** Accessible description. Omit when the drawing is decorative. */
+  label?: string;
+  /** Show the red numbered identification markers. */
+  markers?: boolean;
+  class?: string;
+}
+
+const { name, label, markers = true, class: cls = '' } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
+const classes = ['specimen', cls, markers ? '' : 'no-markers'].filter(Boolean).join(' ');
+// The root <svg> carries class="specimen" (attribute order may vary after SVGO).
+const svg = SPECIMENS[name].replace('class="specimen"', `class="${classes}" ${a11y} focusable="false"`);
+---
+
+<Fragment set:html={svg} />

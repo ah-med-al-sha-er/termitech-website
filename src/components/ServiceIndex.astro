@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import { SERVICES } from '../data/services';
+import { href, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  limit?: number;
+  /** Names only, in two columns on wide screens (home page). The services page shows the full list. */
+  compact?: boolean;
+}
+const { lang, limit, compact = false } = Astro.props;
+const list = limit ? SERVICES.slice(0, limit) : SERVICES;
+---
+
+<ul class:list={['index', { 'index--compact': compact }]} role="list">
+  {
+    list.map((s) => (
+      <li>
+        <a class="tap tap--wide" href={href(lang, `/services/${s.slug}/`)} data-vt-link>
+          <span class="ic">
+            <Icon name={s.icon} size={26} />
+          </span>
+          <span class="name" data-vt="vt-title">
+            {s.name[lang]}
+          </span>
+          {!compact && <span class="short">{s.short[lang]}</span>}
+          <span class="go">
+            <Icon name="arrow" class="flip-rtl" />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .index {
+    border-block-start: 1px solid var(--ink);
+  }
+  .index li {
+    border-block-end: var(--hairline);
+  }
+  .index a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr 1.5rem;
+    grid-template-areas:
+      'ic name go'
+      '. short short';
+    align-items: center;
+    gap: 0.2rem var(--space-s);
+    padding-block: 1.15rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .ic {
+    grid-area: ic;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    transition: color var(--dur) var(--ease);
+  }
+  .name {
+    grid-area: name;
+    justify-self: start;
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+    transition: color var(--dur) var(--ease);
+  }
+  :global(:root:lang(ar)) .name {
+    letter-spacing: 0;
+  }
+  .short {
+    grid-area: short;
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    max-width: 36rem;
+  }
+  .go {
+    grid-area: go;
+    color: var(--red);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .index a:hover :is(.name, .ic) {
+    color: var(--red);
+  }
+  .index a:hover .go {
+    transform: translateX(4px);
+  }
+  :global([dir='rtl']) .index a:hover .go {
+    transform: translateX(-4px);
+  }
+
+  .index--compact a {
+    grid-template-areas: 'ic name go';
+    padding-block: 0.95rem;
+  }
+  .index--compact .name {
+    font-size: var(--step-1);
+  }
+  @media (min-width: 48rem) {
+    .index--compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-xl);
+    }
+  }
+  @media (min-width: 60rem) {
+    .index:not(.index--compact) a {
+      grid-template-columns: 2.75rem minmax(14rem, 1fr) minmax(18rem, 1.4fr) 1.5rem;
+      grid-template-areas: 'ic name short go';
+      gap: var(--space-m);
+      padding-block: 1.35rem;
+      padding-inline: 0.75rem;
+      margin-inline: -0.75rem;
+    }
+    .index:not(.index--compact) a:hover {
+      background: var(--white);
+    }
+  }
+</style>

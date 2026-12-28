@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { href, t, type Lang } from '../i18n';
+import { CONTACT } from '../config/site';
+import { waHref } from '../lib/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = t(lang);
+---
+
+<nav class="mobile-bar" aria-label={lang === 'ar' ? 'تواصل سريع' : 'Quick contact'}>
+  <a href={CONTACT.office.href}>
+    <Icon name="phone" size={20} />
+    <span>{u.bar.call}</span>
+  </a>
+  <a href={waHref(lang)} target="_blank" rel="noopener noreferrer">
+    <Icon name="whatsapp" size={20} />
+    <span>{u.bar.whatsapp}</span>
+  </a>
+  <a href={href(lang, '/contact/#request')} class="primary">
+    <Icon name="clipboard" size={20} />
+    <span>{u.bar.book}</span>
+  </a>
+</nav>
+
+<style>
+  .mobile-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 1px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--line);
+    border-block-start: 1px solid var(--line);
+    view-transition-name: mobile-bar;
+  }
+  .mobile-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 3.75rem;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: var(--step--2);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .mobile-bar a.primary {
+    background: var(--red);
+    color: var(--white);
+  }
+  .mobile-bar a :global(svg) {
+    transition: scale var(--dur) var(--ease-spring);
+  }
+  .mobile-bar a:active {
+    background: color-mix(in srgb, var(--paper-2) 94%, transparent);
+  }
+  .mobile-bar a.primary:active {
+    background: var(--red-deep);
+  }
+  .mobile-bar a:active :global(svg) {
+    scale: 0.86;
+    transition-duration: var(--dur-press);
+  }
+  @media (min-width: 48rem) {
+    .mobile-bar {
+      display: none;
+    }
+  }
+  @media print {
+    .mobile-bar {
+      display: none;
+    }
+  }
+</style>

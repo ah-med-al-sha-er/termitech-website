@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Plate from '../components/Plate.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, type Lang } from '../i18n';
+import { PESTS } from '../data/pests';
+import { waHref } from '../lib/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const c = {
+  en: {
+    title: 'Pest guide: identify common pests in the UAE | Termitech',
+    description:
+      'How to identify common pests in the UAE, from termites and cockroaches to snakes and pigeons, and how to keep them out.',
+    h1: 'A field guide to pests in the UAE',
+    lead: 'How to recognise common pests and keep them out.',
+    plates: 'Pests in this guide',
+    basics: { title: 'Keeping pests out' },
+    basicsList: [
+      ['drop', 'Fix leaks and remove standing water'],
+      ['clipboard', 'Store food sealed and clear crumbs and grease'],
+      ['shield', 'Seal gaps around pipes, doors and windows'],
+      ['check', 'Keep bins closed and empty them often'],
+      ['home', 'Cut down on clutter and stored cardboard'],
+      ['calendar', 'Book a professional inspection every year'],
+    ],
+    prep: { title: 'Staying safe during a treatment' },
+    prepList: [
+      'Follow the re-entry time your technician gives you.',
+      'Keep children and pets away from treated areas until the surfaces are dry.',
+      'Cover or put away food, dishes and utensils.',
+      'Do not clean treated areas until your technician says so.',
+    ],
+    faq: 'More questions? See the FAQ',
+    photo: { t: 'Not sure what it is?', d: 'Send us a photo on WhatsApp and we will identify it.', l: 'Send a photo', wa: 'Hello Termitech, could you help me identify a pest? I will send a photo.' },
+  },
+  ar: {
+    title: 'دليل الآفات: تعرّف على الآفات الشائعة في الإمارات | تيرميتك',
+    description:
+      'كيف تتعرّف على الآفات الشائعة في الإمارات، من النمل الأبيض والصراصير إلى الثعابين والحمام، وكيف تقي منها.',
+    h1: 'دليل ميداني للآفات في الإمارات',
+    lead: 'كيف تتعرّف على الآفات الشائعة وكيف تُبعدها.',
+    plates: 'الآفات في هذا الدليل',
+    basics: { title: 'كيف تُبعد الآفات' },
+    basicsList: [
+      ['drop', 'أصلح التسربات وأزل المياه الراكدة'],
+      ['clipboard', 'احفظ الطعام في عبوات محكمة ونظّف الفتات والدهون'],
+      ['shield', 'اسدد الفتحات حول الأنابيب والأبواب والنوافذ'],
+      ['check', 'أبقِ حاويات النفايات مغلقة وأفرغها باستمرار'],
+      ['home', 'قلّل الأغراض المتراكمة وصناديق الكرتون المخزّنة'],
+      ['calendar', 'احجز معاينة احترافية كل عام'],
+    ],
+    prep: { title: 'سلامتك أثناء المعالجة' },
+    prepList: [
+      'التزم بموعد العودة الذي يحدده الفني.',
+      'أبعد الأطفال والحيوانات الأليفة عن المناطق المعالَجة حتى تجف.',
+      'غطِّ الطعام والأطباق والأدوات أو احفظها بعيداً.',
+      'لا تنظّف المناطق المعالَجة حتى يسمح لك الفني بذلك.',
+    ],
+    faq: 'لديك أسئلة أخرى؟ اطّلع على الأسئلة الشائعة',
+    photo: { t: 'لم تتعرّف على الآفة؟', d: 'أرسل لنا صورة عبر واتساب وسنحدّدها لك.', l: 'أرسل صورة', wa: 'مرحباً تيرميتك، هل يمكنكم مساعدتي في التعرّف على آفة؟ سأرسل لكم صورة.' },
+  },
+}[lang];
+
+---
+
+<Base lang={lang} route="/guide/" title={c.title} description={c.description}>
+  <PageHead title={c.h1} lead={c.lead} layout="single" />
+
+  <section class="section" aria-label={c.plates}>
+    <div class="wrap">
+      <ol class="plates" role="list">
+        {
+          PESTS.map((p) => (
+            <li>
+              <a class="tap" href={href(lang, `/guide/${p.slug}/`)} data-vt-link>
+                <Plate specimen={p.specimen} name={p.name[lang]} latin={p.latin} markers={false} vt="card" />
+                <p class="muted small summary">{p.summary[lang]}</p>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="tap photo" href={waHref(lang, c.photo.wa)} target="_blank" rel="noopener noreferrer">
+            <span class="photo__sheet">
+              <Icon name="whatsapp" size={40} />
+              <span class="h4">{c.photo.t}</span>
+              <span class="muted small">{c.photo.d}</span>
+            </span>
+            <span class="link-arrow small">
+              <span>{c.photo.l}</span>
+              <Icon name="arrow" class="flip-rtl" />
+            </span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band-white" aria-labelledby="basics">
+    <div class="wrap two">
+      <SectionHead title={c.basics.title} id="basics" />
+      <ul class="basics" role="list">
+        {
+          c.basicsList.map(([i, text]) => (
+            <li>
+              <Icon name={i as any} size={22} />
+              <span>{text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="prep">
+    <div class="wrap two">
+      <SectionHead title={c.prep.title} id="prep" />
+      <div>
+        <ul class="checks" role="list">
+          {
+            c.prepList.map((x) => (
+              <li>
+                <Icon name="check" size={18} />
+                <span>{x}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="link-arrow faq-link" href={href(lang, '/faq/')}>
+          <span>{c.faq}</span>
+          <Icon name="arrow" class="flip-rtl" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} specimen="bed-bug" />
+</Base>
+
+<style>
+  .plates {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-xl) var(--space-l);
+  }
+  .plates a {
+    --press: 0.98;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    height: 100%;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .summary {
+    margin-block-start: 0.25rem;
+  }
+  .two {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  @media (min-width: 60rem) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+  .basics {
+    border-block-start: 1px solid var(--ink);
+  }
+  .basics li {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    gap: var(--space-xs);
+    align-items: center;
+    padding-block: 1rem;
+    border-block-end: var(--hairline);
+    font-weight: 500;
+  }
+  .basics :global(svg) {
+    color: var(--red);
+  }
+  .checks {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .checks li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: var(--step-1);
+  }
+  .checks :global(svg) {
+    flex: none;
+    color: var(--red);
+    margin-block-start: 0.35rem;
+  }
+  .faq-link {
+    margin-block-start: var(--space-xl);
+  }
+  .photo__sheet {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.6rem;
+    aspect-ratio: 1;
+    padding: 12%;
+    text-align: center;
+    border: 1px dashed var(--line-strong);
+    background: var(--paper-2);
+    transition: border-color var(--dur) var(--ease);
+  }
+  .photo__sheet :global(svg) {
+    color: var(--red);
+  }
+  .photo:hover .photo__sheet {
+    border-color: var(--ink);
+  }
+  .photo .link-arrow {
+    margin-block-start: 0.75rem;
+  }
+</style>

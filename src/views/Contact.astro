@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { type Lang } from '../i18n';
+import { CONTACT } from '../config/site';
+import { waHref } from '../lib/contact';
+import { businessSchema } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const c = {
+  en: {
+    title: 'Contact Termitech | WhatsApp, call or request a quote',
+    description: 'Contact Termitech Pest Control on WhatsApp, by phone or email, or request a quote online. Office in Hor Al Anz East, Dubai.',
+    h1: 'Contact us',
+    lead: 'WhatsApp is the quickest way to reach us. You can also call, email or use the form below.',
+    formTitle: 'Request a quote',
+    direct: 'Direct lines',
+    wa: { t: 'WhatsApp', d: 'For messages, photos and quick questions.' },
+    office: 'Office',
+    email: 'Email',
+    fax: 'Fax',
+    visit: 'Head office',
+    address: ['Hor Al Anz East', 'Dubai, United Arab Emirates', `P.O. Box ${CONTACT.poBox}`],
+    directions: 'Get directions',
+  },
+  ar: {
+    title: 'تواصل مع تيرميتك | واتساب أو اتصال أو طلب عرض سعر',
+    description: 'تواصل مع تيرميتك لمكافحة الحشرات عبر واتساب أو الهاتف أو البريد الإلكتروني، أو اطلب عرض سعر عبر الإنترنت. المكتب في هور العنز شرق، دبي.',
+    h1: 'تواصل معنا',
+    lead: 'واتساب أسرع وسيلة للتواصل معنا، ويمكنك أيضاً الاتصال أو مراسلتنا بالبريد أو استخدام النموذج أدناه.',
+    formTitle: 'اطلب عرض سعر',
+    direct: 'وسائل التواصل المباشر',
+    wa: { t: 'واتساب', d: 'للرسائل والصور والاستفسارات السريعة.' },
+    office: 'المكتب',
+    email: 'البريد الإلكتروني',
+    fax: 'الفاكس',
+    visit: 'المكتب الرئيسي',
+    address: ['هور العنز شرق', 'دبي، الإمارات العربية المتحدة', `ص.ب. ${CONTACT.poBox}`],
+    directions: 'احصل على الاتجاهات',
+  },
+}[lang];
+
+---
+
+<Base lang={lang} route="/contact/" title={c.title} description={c.description} jsonLd={[businessSchema(lang)]}>
+  <PageHead title={c.h1} lead={c.lead} layout="single" />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="form-col">
+        <h2 class="h3 form-title">{c.formTitle}</h2>
+        <ContactForm lang={lang} />
+      </div>
+
+      <aside class="side" aria-label={c.direct}>
+        <a class="wa tap tap--wide" href={waHref(lang)} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={30} />
+          <span class="wa__t">{c.wa.t}</span>
+          <span class="wa__n"><bdi>{CONTACT.whatsappLine.intl}</bdi></span>
+          <span class="wa__d">{c.wa.d}</span>
+          <Icon name="arrow-up-right" class="wa__go flip-rtl" />
+        </a>
+
+        <dl class="lines">
+          <div>
+            <dt class="label">{c.office}</dt>
+            <dd><a href={CONTACT.office.href}><bdi>{CONTACT.office.intl}</bdi></a></dd>
+          </div>
+          <div>
+            <dt class="label">{c.email}</dt>
+            <dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+          </div>
+          <div>
+            <dt class="label">{c.fax}</dt>
+            <dd><bdi>{CONTACT.fax.intl}</bdi></dd>
+          </div>
+        </dl>
+
+        <div class="office">
+          <h2 class="office__h">{c.visit}</h2>
+          <address>
+            {c.address.map((l) => <span>{l}</span>)}
+          </address>
+          <a class="link-arrow" href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
+            <span>{c.directions}</span>
+            <Icon name="arrow-up-right" class="flip-rtl" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .side {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-l));
+    }
+  }
+  .form-title {
+    margin-block-end: var(--space-l);
+  }
+  .side {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .wa {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: var(--space-l);
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .wa:hover {
+    background: #2d2820;
+  }
+  .wa__t {
+    margin-block-start: var(--space-s);
+    font-size: var(--step-2);
+    font-weight: 600;
+  }
+  .wa__n {
+    font-size: var(--step-1);
+  }
+  .wa__d {
+    color: var(--on-night-2);
+    font-size: var(--step--1);
+  }
+  .wa :global(.wa__go) {
+    position: absolute;
+    top: var(--space-l);
+    inset-inline-end: var(--space-l);
+    color: var(--red);
+  }
+  .lines {
+    border-block-start: 1px solid var(--ink);
+  }
+  .lines > div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--space-s);
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-block-end: var(--hairline);
+  }
+  .lines dd {
+    font-weight: 500;
+  }
+  .lines a {
+    text-decoration: none;
+  }
+  .lines a:hover {
+    color: var(--red);
+  }
+  .office {
+    display: grid;
+    gap: 0.6rem;
+  }
+  address {
+    display: grid;
+    font-style: normal;
+    font-size: var(--step-1);
+  }
+  .office__h {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink-3);
+  }
+</style>

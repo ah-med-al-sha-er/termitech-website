@@ -1,0 +1,84 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+  /** "split" puts the aside slot beside the text on wide screens */
+  layout?: 'split' | 'single';
+  /** The heading is the landing point of a shared-element page transition. */
+  vtTitle?: boolean;
+}
+const { title, lead, layout = 'split', vtTitle = false } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+/** Text-only heads put the lead beside the title on wide screens instead of leaving half the row empty. */
+const textOnly = !hasAside && !!lead;
+---
+
+<section class:list={['page-head', { 'page-head--aside': hasAside && layout === 'split', 'page-head--text': textOnly }]}>
+  <div class="wrap grid">
+    <div class="copy">
+      <h1 class="h1" data-vt-hero={vtTitle ? 'vt-title' : undefined}>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {
+      hasAside && (
+        <div class="aside">
+          <slot name="aside" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-head {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 4vw, 5.5rem);
+    border-block-end: var(--hairline);
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .copy .h1 {
+    max-width: 18ch;
+  }
+  :global(:root:lang(ar)) .copy .h1 {
+    max-width: 22ch;
+  }
+  .copy .lead {
+    margin-block-start: var(--space-m);
+    max-width: 38rem;
+  }
+  .aside {
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+  }
+  @media (min-width: 60rem) {
+    .page-head--text .copy {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      column-gap: var(--space-2xl);
+      align-items: end;
+    }
+    .page-head--text .copy > :global(*) {
+      grid-column: 2;
+    }
+    .page-head--text .copy > .h1 {
+      grid-column: 1;
+      grid-row: 1 / span 4;
+      align-self: end;
+    }
+    .page-head--text .copy .lead {
+      margin-block-start: 0;
+    }
+    .page-head--aside .grid {
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--space-2xl);
+    }
+    .page-head--aside .aside {
+      justify-self: end;
+    }
+  }
+</style>

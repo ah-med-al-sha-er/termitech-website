@@ -1,0 +1,31 @@
+---
+/**
+ * Official Termitech master logo, used as supplied (no redrawing or recolouring).
+ * Astro generates AVIF/WebP/PNG versions at the sizes needed.
+ */
+import { Picture } from 'astro:assets';
+import logo from '../assets/brand/termitech-logo-red.png';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  width?: number;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+const { lang, width = 168, class: cls, loading = 'eager' } = Astro.props;
+const alt = lang === 'ar' ? 'تيرميتك لمكافحة الحشرات ذ.م.م' : 'Termitech Pest Control L.L.C.';
+---
+
+<Picture
+  src={logo}
+  alt={alt}
+  width={width}
+  widths={[width, width * 2, width * 3]}
+  sizes={`${width}px`}
+  formats={['avif', 'webp']}
+  fallbackFormat="png"
+  loading={loading}
+  decoding="async"
+  class={cls}
+/>

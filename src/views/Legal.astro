@@ -1,0 +1,126 @@
+---
+/**
+ * Privacy policy and terms of use.
+ * Plain-language templates prepared for the website build. Have them reviewed by
+ * legal counsel before launch (see docs/HANDOFF.md → "Before launch").
+ */
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import type { Lang } from '../i18n';
+import { CONTACT } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  doc: 'privacy' | 'terms';
+}
+const { lang, doc } = Astro.props;
+const updated = lang === 'ar' ? 'آخر تحديث: نوفمبر 2026' : 'Last updated: November 2026';
+
+type Block = { h: string; p?: string[]; ul?: string[] };
+const content: Record<'privacy' | 'terms', Record<Lang, { title: string; description: string; lead: string; blocks: Block[] }>> = {
+  privacy: {
+    en: {
+      title: 'Privacy policy',
+      description: 'How Termitech Pest Control L.L.C. collects, uses and protects the personal information you share through this website.',
+      lead: 'We collect only what we need to respond to you, and we never sell your information.',
+      blocks: [
+        { h: 'Who we are', p: [`Termitech Pest Control L.L.C., Hor Al Anz East, Dubai, United Arab Emirates (P.O. Box ${CONTACT.poBox}). You can contact us about privacy at ${CONTACT.email}.`] },
+        { h: 'What we collect', p: ['When you send an enquiry, we receive the details you choose to give us:'], ul: ['your name, phone number and, optionally, your email address', 'your emirate, the type of enquiry and, optionally, your company name', 'the service you are interested in and your message'] },
+        { h: 'How we use it', ul: ['to reply to your enquiry and arrange inspections or quotations', 'to deliver and follow up the services you request', 'to keep records where the law requires us to'] },
+        { h: 'How your enquiry reaches us', p: ['Forms sent by email are delivered to our inbox through Web3Forms, a form-processing service. Messages you send on WhatsApp are handled by WhatsApp under its own terms and privacy policy. This website is hosted by GitHub, which may process technical information such as IP addresses to deliver and secure the site.'] },
+        { h: 'Cookies and tracking', p: ['This website does not use advertising cookies or tracking scripts.'] },
+        { h: 'How long we keep it', p: ['We keep your information only as long as needed for the purposes above, or as required by law.'] },
+        { h: 'Your choices', p: [`You may ask us to access, correct or delete your personal information at any time by emailing ${CONTACT.email}. We handle personal data in line with applicable UAE data protection law.`] },
+        { h: 'Changes', p: ['We may update this policy. The date on this page shows the latest version.'] },
+      ],
+    },
+    ar: {
+      title: 'سياسة الخصوصية',
+      description: 'كيف تجمع تيرميتك لمكافحة الحشرات ذ.م.م المعلومات الشخصية التي تشاركها عبر هذا الموقع وتستخدمها وتحميها.',
+      lead: 'نجمع فقط ما نحتاجه للرد عليك، ولا نبيع معلوماتك أبداً.',
+      blocks: [
+        { h: 'من نحن', p: [`تيرميتك لمكافحة الحشرات ذ.م.م، هور العنز شرق، دبي، الإمارات العربية المتحدة (ص.ب. ${CONTACT.poBox}). للتواصل بشأن الخصوصية: ${CONTACT.email}.`] },
+        { h: 'ما نجمعه', p: ['عند إرسالك استفساراً، نتلقى البيانات التي تختار مشاركتها معنا:'], ul: ['اسمك ورقم هاتفك، وبريدك الإلكتروني اختيارياً', 'إمارتك ونوع الاستفسار، واسم شركتك اختيارياً', 'الخدمة التي تهمك ورسالتك'] },
+        { h: 'كيف نستخدمها', ul: ['للرد على استفسارك وترتيب المعاينات أو عروض الأسعار', 'لتقديم الخدمات التي تطلبها ومتابعتها', 'للاحتفاظ بالسجلات التي يتطلبها القانون'] },
+        { h: 'كيف يصلنا استفسارك', p: ['تصل النماذج المرسلة بالبريد الإلكتروني إلى بريدنا عبر خدمة Web3Forms لمعالجة النماذج. أما الرسائل التي ترسلها عبر واتساب فتخضع لشروط واتساب وسياسة الخصوصية الخاصة به. ويستضيف GitHub هذا الموقع، وقد يعالج بيانات تقنية مثل عناوين IP لتشغيل الموقع وحمايته.'] },
+        { h: 'ملفات تعريف الارتباط والتتبع', p: ['لا يستخدم هذا الموقع ملفات تعريف ارتباط إعلانية أو برمجيات تتبع.'] },
+        { h: 'مدة الاحتفاظ', p: ['نحتفظ بمعلوماتك للمدة اللازمة للأغراض المذكورة أعلاه فقط، أو وفق ما يقتضيه القانون.'] },
+        { h: 'خياراتك', p: [`يمكنك في أي وقت أن تطلب الاطلاع على معلوماتك الشخصية أو تصحيحها أو حذفها عبر مراسلتنا على ${CONTACT.email}. نتعامل مع البيانات الشخصية وفق قوانين حماية البيانات المعمول بها في دولة الإمارات.`] },
+        { h: 'التعديلات', p: ['قد نحدّث هذه السياسة، ويبيّن التاريخ في هذه الصفحة أحدث نسخة.'] },
+      ],
+    },
+  },
+  terms: {
+    en: {
+      title: 'Terms of use',
+      description: 'The terms that apply to your use of the Termitech Pest Control website.',
+      lead: 'By using this website you agree to these terms.',
+      blocks: [
+        { h: 'Information on this site', p: ['Content on this website, including the pest guide, is general information. It is not a substitute for a professional inspection of your property.'] },
+        { h: 'Quotations and services', p: ['We do not publish prices. Every service is provided on the basis of a written quotation or agreement, usually prepared after an inspection, which takes precedence over this website.'] },
+        { h: 'Intellectual property', p: ['The Termitech name and logo, the illustrations and the content of this website belong to Termitech Pest Control L.L.C. and may not be reused without written permission.'] },
+        { h: 'Links to other services', p: ['Links to WhatsApp, maps and other third-party services are provided for convenience. Their own terms apply.'] },
+        { h: 'Liability', p: ['We take care to keep this website accurate and available, but we cannot guarantee that it will always be error-free or uninterrupted.'] },
+        { h: 'Governing law', p: ['These terms are governed by the laws of the United Arab Emirates as applied in the Emirate of Dubai.'] },
+        { h: 'Contact', p: [`Questions about these terms: ${CONTACT.email}.`] },
+      ],
+    },
+    ar: {
+      title: 'شروط الاستخدام',
+      description: 'الشروط التي تنطبق على استخدامك لموقع تيرميتك لمكافحة الحشرات.',
+      lead: 'باستخدامك هذا الموقع، فإنك توافق على هذه الشروط.',
+      blocks: [
+        { h: 'المعلومات في هذا الموقع', p: ['المحتوى في هذا الموقع، بما في ذلك دليل الآفات، معلومات عامة، ولا يغني عن المعاينة الاحترافية لعقارك.'] },
+        { h: 'عروض الأسعار والخدمات', p: ['لا ننشر الأسعار على هذا الموقع، وتُقدَّم كل خدمة بموجب عرض سعر أو اتفاقية مكتوبة تُعدّ عادةً بعد المعاينة، وتكون لها الأولوية على ما ورد في هذا الموقع.'] },
+        { h: 'الملكية الفكرية', p: ['اسم تيرميتك وشعارها والرسوم التوضيحية ومحتوى هذا الموقع مملوكة لشركة تيرميتك لمكافحة الحشرات ذ.م.م، ولا يجوز إعادة استخدامها دون إذن كتابي.'] },
+        { h: 'روابط الخدمات الأخرى', p: ['نوفر روابط واتساب والخرائط وغيرها من الخدمات الخارجية لتسهيل التواصل، وتخضع لشروطها الخاصة.'] },
+        { h: 'المسؤولية', p: ['نحرص على دقة هذا الموقع وإتاحته، لكن لا يمكننا ضمان خلوه من الأخطاء أو استمراريته دون انقطاع.'] },
+        { h: 'القانون الواجب التطبيق', p: ['تخضع هذه الشروط لقوانين دولة الإمارات العربية المتحدة كما تُطبَّق في إمارة دبي.'] },
+        { h: 'التواصل', p: [`للاستفسار عن هذه الشروط: ${CONTACT.email}.`] },
+      ],
+    },
+  },
+};
+const d = content[doc][lang];
+const route = doc === 'privacy' ? '/privacy/' : '/terms/';
+---
+
+<Base lang={lang} route={route} title={d.title} description={d.description}>
+  <PageHead title={d.title} lead={d.lead} layout="single">
+    <p class="updated">{updated}</p>
+  </PageHead>
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        {
+          d.blocks.map((b) => (
+            <>
+              <h2>{b.h}</h2>
+              {b.p?.map((x) => (
+                <p>{x}</p>
+              ))}
+              {b.ul && (
+                <ul>
+                  {b.ul.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose :global(h2:first-child) {
+    margin-block-start: 0;
+  }
+  .updated {
+    margin-block-start: var(--space-m);
+    font-size: var(--step--1);
+    color: var(--ink-3);
+  }
+</style>

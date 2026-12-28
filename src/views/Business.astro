@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import Diagram from '../components/Diagram.astro';
+import ContactForm from '../components/ContactForm.astro';
+import type { Lang } from '../i18n';
+import { COMPANY } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const c = {
+  en: {
+    title: 'Pest control for businesses and contractors | Termitech',
+    description:
+      'Scheduled pest control for offices, supermarkets, warehouses, schools and healthcare facilities, and pre-construction termite treatment for contractors.',
+    h1: 'Pest control for businesses and contractors',
+    lead: 'We look after commercial premises on scheduled programmes, and protect new buildings from termites by treating the soil while the foundations go in.',
+    proposal: 'Request a quote',
+    forContractors: 'For contractors',
+    sectors: { title: 'Sectors we serve' },
+    sectorList: [
+      'Offices and business centres',
+      'Government buildings',
+      'Residential and commercial complexes',
+      'Real-estate portfolios',
+      'Schools and educational institutions',
+      'Healthcare facilities',
+      'Supermarkets and furniture stores',
+      'Warehouses',
+      'Staff and labour accommodation',
+    ],
+    programme: { title: 'How a programme works' },
+    programmeList: [
+      { t: 'Inspection', d: 'We survey the premises to find problems before they become infestations.' },
+      { t: 'Scheduled treatment', d: 'Visits are timed around your opening hours and staff.' },
+      { t: 'Advice', d: 'We recommend structural and sanitation improvements that keep pests out.' },
+      { t: 'Follow-up', d: 'Regular visits keep the premises protected.' },
+    ],
+    contractors: { title: 'Termite treatment for construction projects' },
+    contractorText: `More than ${COMPANY.regularContractClients.replace('+', '')} contractors use us regularly for pre-construction termite treatment. If you are developing a property, you can nominate us to your contractor.`,
+    contractorList: [
+      { i: 'hardhat', d: 'Soil treatment at each stage, planned around your excavation, backfill and slab dates' },
+      { i: 'clipboard', d: 'Registration on your approved vendor list' },
+      { i: 'award', d: 'A warranty certificate on completion' },
+      { i: 'calendar', d: 'Credit terms and full documentation' },
+    ],
+    projectQuote: 'Request a project quote',
+    formTitle: 'Request a quote',
+    formLead: 'Tell us about your premises or project. We will arrange an inspection and send you a written quote.',
+  },
+  ar: {
+    title: 'مكافحة الآفات للمنشآت والمقاولين | تيرميتك',
+    description:
+      'برامج مجدولة لمكافحة الآفات في المكاتب ومحلات السوبرماركت والمستودعات والمدارس والمنشآت الصحية، ومعالجة النمل الأبيض قبل البناء للمقاولين.',
+    h1: 'مكافحة الآفات للمنشآت والمقاولين',
+    lead: 'نتولى مكافحة الآفات في المنشآت التجارية ضمن برامج مجدولة، ونحمي المباني الجديدة من النمل الأبيض بمعالجة التربة أثناء تنفيذ الأساسات.',
+    proposal: 'اطلب عرض سعر',
+    forContractors: 'للمقاولين',
+    sectors: { title: 'القطاعات التي نخدمها' },
+    sectorList: [
+      'المكاتب ومراكز الأعمال',
+      'المباني الحكومية',
+      'المجمّعات السكنية والتجارية',
+      'المحافظ العقارية',
+      'المدارس والمؤسسات التعليمية',
+      'المنشآت الصحية',
+      'محلات السوبرماركت ومتاجر الأثاث',
+      'المستودعات',
+      'سكن الموظفين والعمال',
+    ],
+    programme: { title: 'كيف يعمل البرنامج' },
+    programmeList: [
+      { t: 'المعاينة', d: 'نعاين المنشأة لاكتشاف المشكلات قبل أن تتحول إلى إصابة.' },
+      { t: 'معالجة مجدولة', d: 'تُحدَّد مواعيد الزيارات بما يناسب ساعات العمل والموظفين.' },
+      { t: 'التوصيات', d: 'نوصي بتحسينات في المبنى والنظافة تمنع دخول الآفات.' },
+      { t: 'المتابعة', d: 'زيارات منتظمة تحافظ على حماية المنشأة.' },
+    ],
+    contractors: { title: 'معالجة النمل الأبيض لمشاريع البناء' },
+    contractorText: `يعتمد علينا أكثر من ${COMPANY.regularContractClients.replace('+', '')} مقاولاً بصورة منتظمة في معالجة النمل الأبيض قبل البناء. وإن كنت تطوّر عقاراً، فيمكنك ترشيحنا لمقاولك.`,
+    contractorList: [
+      { i: 'hardhat', d: 'معالجة التربة في كل مرحلة، وفق مواعيد الحفر والردم وصب البلاطة لديكم' },
+      { i: 'clipboard', d: 'التسجيل ضمن قائمة المورّدين المعتمدين لديكم' },
+      { i: 'award', d: 'شهادة ضمان عند الإنجاز' },
+      { i: 'calendar', d: 'شروط ائتمان ووثائق كاملة' },
+    ],
+    projectQuote: 'اطلب عرض سعر لمشروعك',
+    formTitle: 'اطلب عرض سعر',
+    formLead: 'أخبرنا عن منشأتك أو مشروعك، وسنرتّب معاينة ونرسل إليك عرض سعر مكتوباً.',
+  },
+}[lang];
+
+---
+
+<Base lang={lang} route="/business/" title={c.title} description={c.description}>
+  <PageHead title={c.h1} lead={c.lead} layout="single">
+    <div class="cluster head-cta">
+      <a class="btn" href="#proposal">
+        {c.proposal}
+        <Icon name="arrow" class="flip-rtl" />
+      </a>
+      <a class="btn btn--ghost" href="#contractors">{c.forContractors}</a>
+    </div>
+  </PageHead>
+
+  <section class="section" aria-labelledby="sectors">
+    <div class="wrap">
+      <SectionHead title={c.sectors.title} id="sectors" />
+      <ul class="sectors" role="list">
+        {
+          c.sectorList.map((label) => <li>{label}</li>)
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-white" aria-labelledby="programme">
+    <div class="wrap two">
+      <SectionHead title={c.programme.title} id="programme" />
+      <ol class="prog" role="list">
+        {
+          c.programmeList.map((p, i) => (
+            <li>
+              <span class="step-n">{i + 1}</span>
+              <div>
+                <h3 class="h4">{p.t}</h3>
+                <p class="muted">{p.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band-night" id="contractors" aria-labelledby="contractors-title">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <SectionHead title={c.contractors.title} lead={c.contractorText} id="contractors-title" />
+          <a class="btn project-cta" href="#proposal">
+            {c.projectQuote}
+            <Icon name="arrow" class="flip-rtl" />
+          </a>
+        </div>
+        <ul class="clist" role="list">
+          {
+            c.contractorList.map((x) => (
+              <li>
+                <Icon name={x.i as any} size={24} />
+                <span>{x.d}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="diagram-wrap">
+        <Diagram name="pre-construction" lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proposal" aria-labelledby="proposal-title">
+    <div class="wrap form-row">
+      <SectionHead title={c.formTitle} lead={c.formLead} id="proposal-title" />
+      <ContactForm lang={lang} variant="business" id="proposal-form" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head-cta {
+    margin-block-start: var(--space-l);
+  }
+  .sectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    border-block-start: 1px solid var(--ink);
+  }
+  .sectors {
+    column-gap: var(--space-l);
+  }
+  .sectors li {
+    padding: 1.1rem 0;
+    border-block-end: var(--hairline);
+    font-weight: 500;
+  }
+  @media (min-width: 40rem) {
+    .sectors {
+      column-gap: var(--space-l);
+    }
+  }
+
+  .two {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  @media (min-width: 60rem) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+  .prog {
+    border-block-start: 1px solid var(--ink);
+  }
+  .prog li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--space-s);
+    padding-block: var(--space-m);
+    border-block-end: var(--hairline);
+  }
+  .prog .step-n {
+    margin-block-start: 0.1rem;
+  }
+  .prog p {
+    margin-block-start: 0.25rem;
+  }
+
+  .project-cta {
+    margin-block-start: var(--space-xs);
+  }
+  .clist {
+    display: grid;
+    gap: 0;
+    border-block-start: 1px solid var(--night-line);
+    align-self: start;
+  }
+  .clist li {
+    display: flex;
+    gap: var(--space-s);
+    padding-block: var(--space-m);
+    border-block-end: 1px solid var(--night-line);
+  }
+  .clist :global(svg) {
+    flex: none;
+    color: var(--red);
+    margin-block-start: 0.2rem;
+  }
+  .clist li span {
+    font-weight: 500;
+  }
+  .diagram-wrap {
+    max-width: 60rem;
+    margin-block-start: var(--space-2xl);
+    margin-inline: auto;
+    --sp-body: var(--white);
+  }
+  .diagram-wrap :global(.dg figcaption),
+  .diagram-wrap :global(.dg ol) {
+    color: var(--on-night-2);
+  }
+  .diagram-wrap :global(.dg__title) {
+    color: var(--on-night);
+    border-color: var(--night-line);
+  }
+
+  .form-row {
+    display: grid;
+    gap: var(--space-l);
+  }
+  @media (min-width: 64rem) {
+    .form-row {
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: var(--space-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,548 @@
+---
+/**
+ * One form, two delivery channels:
+ *  • "Send on WhatsApp" composes the enquiry into a WhatsApp message (no server needed).
+ *  • "Send by email" posts to the form service (Web3Forms) and shows an inline confirmation.
+ * Without JavaScript the form still posts by email and redirects to /contact/thanks/.
+ */
+import Icon from './Icon.astro';
+import { EMIRATES, href, type Lang } from '../i18n';
+import { CONTACT, FORM, SITE_URL } from '../config/site';
+import { SERVICES } from '../data/services';
+import { waHref } from '../lib/contact';
+
+interface Props {
+  lang: Lang;
+  /** "business" pre-selects Business and always shows the company field */
+  variant?: 'general' | 'business';
+  id?: string;
+}
+const { lang, variant = 'general', id = 'request' } = Astro.props;
+
+const c = {
+  en: {
+    name: 'Full name',
+    phone: 'Mobile number',
+    phoneHint: 'e.g. 050 123 4567',
+    email: 'Email',
+    optional: 'optional',
+    emirate: 'Emirate',
+    choose: 'Select…',
+    for: 'Enquiry for',
+    forHome: 'Home',
+    forBusiness: 'Business',
+    forConstruction: 'Construction project',
+    company: 'Company name',
+    service: 'Service',
+    notSure: 'Not sure yet, I need an inspection',
+    message: 'What have you noticed?',
+    messageHint: 'Where you have seen activity, and for how long.',
+    sendWa: 'Send on WhatsApp',
+    sendEmail: 'Request a quote',
+    privacy: 'We use your details only to respond to your enquiry. See our',
+    privacyLink: 'privacy policy',
+    noJsWa: 'Prefer WhatsApp? Message us directly',
+    err: {
+      name: 'Please enter your name.',
+      phone: 'Please enter a valid mobile number, for example 050 123 4567.',
+      email: 'Please enter a valid email address.',
+    },
+    msg: {
+      sending: 'Sending…',
+      sent: 'Thank you. Your request has been sent and our sales team will be in touch shortly.',
+      failed: `Your message could not be sent. Please try again, message us on WhatsApp, or email ${CONTACT.email}.`,
+      wa: 'WhatsApp has opened with your request ready. Send the message to complete it.',
+      mail: 'Your email app has opened with your request ready. Send the email to complete it.',
+      again: 'Send another enquiry',
+    },
+    subject: 'New quote request — termitech.ae',
+  },
+  ar: {
+    name: 'الاسم الكامل',
+    phone: 'رقم الهاتف المتحرك',
+    phoneHint: 'مثال: 050 123 4567',
+    email: 'البريد الإلكتروني',
+    optional: 'اختياري',
+    emirate: 'الإمارة',
+    choose: 'اختر…',
+    for: 'الاستفسار بخصوص',
+    forHome: 'منزل',
+    forBusiness: 'منشأة تجارية',
+    forConstruction: 'مشروع إنشائي',
+    company: 'اسم الشركة',
+    service: 'الخدمة',
+    notSure: 'لم أحدّد بعد، أحتاج إلى معاينة',
+    message: 'صِف ما لاحظته',
+    messageHint: 'اذكر أين لاحظت الآفة ومنذ متى.',
+    sendWa: 'أرسل عبر واتساب',
+    sendEmail: 'اطلب عرض سعر',
+    privacy: 'نستخدم بياناتك للرد على استفسارك فقط. اطّلع على',
+    privacyLink: 'سياسة الخصوصية',
+    noJsWa: 'هل تفضّل واتساب؟ راسلنا مباشرة',
+    err: {
+      name: 'يرجى إدخال اسمك.',
+      phone: 'يرجى إدخال رقم هاتف متحرك صحيح، مثل 050 123 4567.',
+      email: 'يرجى إدخال بريد إلكتروني صحيح.',
+    },
+    msg: {
+      sending: 'جارٍ الإرسال…',
+      sent: 'شكراً لك، تم إرسال طلبك، وسيتواصل معك فريق المبيعات قريباً.',
+      failed: `تعذّر إرسال رسالتك. يرجى المحاولة مرة أخرى، أو مراسلتنا عبر واتساب، أو عبر البريد ${CONTACT.email}.`,
+      wa: 'فُتح واتساب ورسالتك جاهزة، اضغط زر الإرسال لإتمام الطلب.',
+      mail: 'فُتح تطبيق البريد ورسالتك جاهزة، اضغط زر الإرسال لإتمام الطلب.',
+      again: 'إرسال استفسار آخر',
+    },
+    subject: 'New quote request (Arabic) — termitech.ae',
+  },
+}[lang];
+
+const hasKey = FORM.accessKey.length > 0;
+const thanks = new URL(href(lang, '/contact/thanks/'), SITE_URL).href;
+const action = hasKey ? FORM.endpoint : `mailto:${CONTACT.email}`;
+const isBusiness = variant === 'business';
+const msgs = JSON.stringify(c.msg);
+const errs = JSON.stringify(c.err);
+
+/**
+ * WebMCP: in browsers with an AI agent, this form is offered to the agent as the tool `request_quote`.
+ * The agent fills the fields and submits; scripts/contact-form.ts sends the request by email and tells the
+ * agent the result. See docs/AGENTS.md.
+ */
+const tool = {
+  toolname: 'request_quote',
+  tooldescription:
+    'Request a quote from Termitech Pest Control (UAE) for a person, with their agreement to be contacted. ' +
+    'Termitech does not publish prices: its sales team replies with a quote, usually after a short inspection.',
+  toolautosubmit: '',
+};
+const tp = (d: string) => ({ toolparamdescription: d });
+---
+
+<form
+  id={id}
+  {...tool}
+  class="form"
+  method="post"
+  action={action}
+  enctype={hasKey ? undefined : 'text/plain'}
+  data-contact-form
+  data-lang={lang}
+  data-wa={CONTACT.whatsapp}
+  data-endpoint={hasKey ? FORM.endpoint : ''}
+  data-mailto={CONTACT.email}
+  data-subject={c.subject}
+  data-msgs={msgs}
+  data-errs={errs}
+>
+  {hasKey && <input type="hidden" name="access_key" value={FORM.accessKey} />}
+  <input type="hidden" name="subject" value={c.subject} />
+  <input type="hidden" name="from_name" value="termitech.ae" />
+  <input type="hidden" name="language" value={lang === 'ar' ? 'Arabic' : 'English'} />
+  {hasKey && <input type="hidden" name="redirect" value={thanks} />}
+  <div class="trap" aria-hidden="true">
+    <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" {...tp('Spam trap. Leave unchecked.')} /></label>
+  </div>
+
+  <div class="fields">
+    <fieldset class="field field--full">
+      <legend class="field__label">{c.for}</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="enquiry_for" value={c.forHome} checked={!isBusiness} {...tp('Type of property: a home, a business, or a construction project.')} /><span><Icon name="home" size={18} />{c.forHome}</span></label>
+        <label class="chip"><input type="radio" name="enquiry_for" value={c.forBusiness} checked={isBusiness} data-business /><span><Icon name="building" size={18} />{c.forBusiness}</span></label>
+        <label class="chip"><input type="radio" name="enquiry_for" value={c.forConstruction} data-business /><span><Icon name="hardhat" size={18} />{c.forConstruction}</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field field--full field--company" data-company>
+      <label class="field__label" for={`${id}-company`}>{c.company} <span class="opt">({c.optional})</span></label>
+      <input class="input" id={`${id}-company`} name="company" type="text" autocomplete="organization" maxlength="100" {...tp('Company name, for business or construction enquiries (optional).')} />
+    </div>
+
+    <div class="field">
+      <label class="field__label" for={`${id}-name`}>{c.name}</label>
+      <input class="input" id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="80" {...tp("The person's full name.")} aria-describedby={`${id}-name-err`} />
+      <p class="field__error" id={`${id}-name-err`} hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for={`${id}-phone`}>{c.phone}</label>
+      <input
+        class="input ltr"
+        id={`${id}-phone`}
+        name="phone"
+        {...tp("The person's UAE mobile number, for example 050 123 4567.")}
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        required
+        pattern="[0-9+ \(\)\-]{7,20}"
+        placeholder={c.phoneHint.replace(/^.*?(\d)/, '$1')}
+        aria-describedby={`${id}-phone-err`}
+      />
+      <p class="field__error" id={`${id}-phone-err`} hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for={`${id}-email`}>{c.email} <span class="opt">({c.optional})</span></label>
+      <input class="input ltr" id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="120" {...tp("The person's email address (optional).")} aria-describedby={`${id}-email-err`} />
+      <p class="field__error" id={`${id}-email-err`} hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for={`${id}-emirate`}>{c.emirate}</label>
+      <div class="select">
+        <select class="input" id={`${id}-emirate`} name="emirate" autocomplete="address-level1" {...tp('Emirate where the property is.')}>
+          {EMIRATES.map((e, i) => <option value={e.name[lang]} selected={i === 0}>{e.name[lang]}</option>)}
+        </select>
+        <Icon name="chevron-down" size={18} />
+      </div>
+    </div>
+
+
+    <div class="field field--full">
+      <label class="field__label" for={`${id}-service`}>{c.service}</label>
+      <div class="select">
+        <select class="input" id={`${id}-service`} name="service" {...tp('The service needed. Choose the inspection option if the person is not sure what the pest is.')}>
+          <option value={c.notSure} data-slug="">{c.notSure}</option>
+          {SERVICES.map((s) => <option value={s.name[lang]} data-slug={s.slug}>{s.name[lang]}</option>)}
+        </select>
+        <Icon name="chevron-down" size={18} />
+      </div>
+    </div>
+
+    <div class="field field--full">
+      <label class="field__label" for={`${id}-message`}>{c.message} <span class="opt">({c.optional})</span></label>
+      <textarea class="input" id={`${id}-message`} name="message" rows="4" maxlength="1500" {...tp('What the person has noticed: the pest, where, for how long, and the size of the property (optional).')} placeholder={c.messageHint}></textarea>
+    </div>
+  </div>
+
+  <div class="submit">
+    <div class="buttons">
+      <button class="btn" type="submit" name="channel" value="email">
+        {c.sendEmail}
+        <Icon name="arrow" class="flip-rtl" />
+      </button>
+      <button class="btn btn--ghost" type="submit" name="channel" value="whatsapp" data-wa-button hidden>
+        <Icon name="whatsapp" />
+        {c.sendWa}
+      </button>
+    </div>
+    <noscript>
+      <p class="small">
+        <a href={waHref(lang)} target="_blank" rel="noopener noreferrer">{c.noJsWa}</a>
+      </p>
+    </noscript>
+    <p class="status" role="status" aria-live="polite" data-status></p>
+    <p class="small muted privacy">
+      {c.privacy} <a href={href(lang, '/privacy/')}>{c.privacyLink}</a>.
+    </p>
+  </div>
+
+  <div class="done" data-done hidden>
+    <Icon name="check" size={28} />
+    <p class="h4" data-done-text></p>
+    <button class="btn btn--ghost btn--sm" type="button" data-again>{c.msg.again}</button>
+  </div>
+</form>
+
+<script>
+  import { initContactForms } from '../scripts/contact-form';
+  initContactForms();
+</script>
+
+<style>
+  .form {
+    position: relative;
+  }
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fields {
+    display: grid;
+    gap: var(--space-m) var(--space-m);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40rem) {
+    .fields {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .field__label {
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--ink);
+    padding: 0;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: max(16px, var(--step-0));
+    line-height: 1.4;
+    transition:
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+  .input::placeholder {
+    color: color-mix(in srgb, var(--ink-3) 75%, transparent);
+  }
+  .input:hover {
+    border-color: var(--ink-3);
+  }
+  .input:focus-visible {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 22%, transparent);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--red);
+  }
+  textarea.input {
+    resize: vertical;
+    min-height: 7.5rem;
+  }
+  .ltr {
+    direction: ltr;
+  }
+  :global([dir='rtl']) input.ltr {
+    text-align: right;
+  }
+  .select {
+    position: relative;
+  }
+  .select select {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+  }
+  .select :global(svg) {
+    position: absolute;
+    inset-inline-end: 0.85rem;
+    top: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+    color: var(--ink-2);
+  }
+  .field__error {
+    font-size: var(--step--1);
+    color: var(--red-deep);
+  }
+
+  /* Enquiry type chips */
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-block-start: 0.4rem;
+  }
+  .chip {
+    position: relative;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    text-align: center;
+    line-height: 1.25;
+    font-size: var(--step--1);
+    font-weight: 500;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      scale var(--dur) var(--ease-spring);
+  }
+  .chip:hover span {
+    border-color: var(--ink-3);
+  }
+  .chip + .chip span {
+    margin-inline-start: -1px;
+  }
+  .chip:first-child span {
+    border-start-start-radius: var(--radius);
+    border-end-start-radius: var(--radius);
+  }
+  .chip:last-child span {
+    border-start-end-radius: var(--radius);
+    border-end-end-radius: var(--radius);
+  }
+  .chip input:checked + span {
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 30rem) {
+    .chip span :global(svg) {
+      display: none;
+    }
+  }
+  .chip:active span {
+    scale: 0.97;
+    transition-duration: var(--dur-press);
+  }
+  .chip input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  /* Company field appears for business and construction enquiries (no JavaScript needed) */
+  .field--company {
+    display: none;
+  }
+  .form:has([data-business]:checked) .field--company {
+    display: grid;
+    transition:
+      opacity var(--dur) var(--ease-out),
+      translate var(--dur) var(--ease-out);
+  }
+  @starting-style {
+    .form:has([data-business]:checked) .field--company {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+
+  /* Feedback: invalid fields give a short shake, messages rise into place. */
+  .input[aria-invalid='true'] {
+    animation: shake 300ms var(--ease-out);
+  }
+  @keyframes shake {
+    20%,
+    60% {
+      translate: -4px 0;
+    }
+    40%,
+    80% {
+      translate: 4px 0;
+    }
+  }
+  .field__error:not([hidden]),
+  .status:not(:empty) {
+    animation: rise 220ms var(--ease-out);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+  /* Sending: the email button shows a spinner in place of its icon. */
+  .form[aria-busy] button[value='email'] {
+    cursor: progress;
+  }
+  .form[aria-busy] button[value='email'] :global(svg) {
+    display: none;
+  }
+  .form[aria-busy] button[value='email']::before {
+    content: '';
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    animation: spin 650ms linear infinite;
+  }
+  @keyframes spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  .submit {
+    margin-block-start: var(--space-l);
+    padding-block-start: var(--space-m);
+    border-block-start: var(--hairline);
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block: var(--space-s);
+  }
+  .buttons .btn {
+    flex: 1 1 14rem;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status {
+    padding: 0.75rem 1rem;
+    border-inline-start: 3px solid var(--ink);
+    background: var(--white);
+    font-size: var(--step--1);
+    margin-block-end: var(--space-s);
+  }
+  .status[data-tone='error'] {
+    border-color: var(--red);
+    background: var(--red-tint);
+  }
+  .privacy a {
+    color: inherit;
+  }
+
+  .done {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    background: var(--white);
+    border: var(--hairline);
+    border-inline-start: 3px solid var(--red);
+  }
+  .done:not([hidden]) {
+    animation: rise 320ms var(--ease-out);
+  }
+  .done :global(svg) {
+    color: var(--red);
+    animation: pop 420ms var(--ease-spring) 80ms both;
+  }
+  @keyframes pop {
+    from {
+      scale: 0.3;
+      opacity: 0;
+    }
+  }
+  .form[data-state='sent'] > :not(.done) {
+    display: none;
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { href, t, type Lang } from '../i18n';
+import { waHref } from '../lib/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = t(lang);
+
+const c = {
+  en: {
+    title: 'Pest control services across the UAE | Termitech',
+    description:
+      'Termite, cockroach, bed bug, mosquito, rodent, snake, bird and stray cat control, plus cleaning. How each service works and how to request a quote.',
+    h1: 'Our services',
+    lead: 'Most services start with an inspection, so the treatment matches the problem.',
+    listLabel: 'All services',
+    quote: {
+      title: 'How quotes work',
+      lead: 'We do not publish prices. Tell us what you are seeing, and we will inspect and send you a written quote before any work begins.',
+    },
+    plans: { title: 'One visit or a regular programme' },
+    planList: [
+      { i: 'spray', t: 'One-off treatment', d: 'For a specific problem, with a follow-up visit where needed.' },
+      { i: 'calendar', t: 'Scheduled programme', d: 'Regular visits for homes and businesses that need ongoing protection.' },
+      { i: 'hardhat', t: 'Project contract', d: 'Pre-construction termite treatment planned around your site schedule.' },
+    ],
+  },
+  ar: {
+    title: 'خدمات مكافحة الآفات في الإمارات | تيرميتك',
+    description:
+      'مكافحة النمل الأبيض والصراصير وبق الفراش والبعوض والقوارض والثعابين والطيور والقطط الضالة، والتنظيف والتعقيم، وكيف تطلب عرض سعر.',
+    h1: 'خدماتنا',
+    lead: 'تبدأ معظم خدماتنا بمعاينة، لتكون المعالجة على قدر المشكلة.',
+    listLabel: 'جميع الخدمات',
+    quote: {
+      title: 'كيف نُعدّ عروض الأسعار',
+      lead: 'لا ننشر الأسعار. أخبرنا بما تلاحظه، وسنعاين ونرسل إليك عرض سعر مكتوباً قبل بدء أي عمل.',
+    },
+    plans: { title: 'زيارة واحدة أو برنامج منتظم' },
+    planList: [
+      { i: 'spray', t: 'معالجة لمرة واحدة', d: 'لمشكلة محددة، مع زيارة متابعة عند الحاجة.' },
+      { i: 'calendar', t: 'برنامج مجدول', d: 'زيارات منتظمة للمنازل والمنشآت التي تحتاج إلى حماية مستمرة.' },
+      { i: 'hardhat', t: 'عقد مشروع', d: 'معالجة النمل الأبيض قبل البناء وفق الجدول الزمني لموقعك.' },
+    ],
+  },
+}[lang];
+---
+
+<Base lang={lang} route="/services/" title={c.title} description={c.description}>
+  <PageHead title={c.h1} lead={c.lead} layout="single" />
+
+  <section class="section" aria-label={c.listLabel}>
+    <div class="wrap">
+      <ServiceIndex lang={lang} />
+    </div>
+  </section>
+
+  <section class="section band-2" id="quote" aria-labelledby="quote-title">
+    <div class="wrap">
+      <SectionHead title={c.quote.title} lead={c.quote.lead} id="quote-title" split />
+      <div class="cluster qcta">
+        <a class="btn" href={href(lang, '/contact/#request')}>
+          {u.cta.book}
+          <Icon name="arrow" class="flip-rtl" />
+        </a>
+        <a class="btn btn--dark" href={waHref(lang)} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" />
+          {u.cta.whatsapp}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="plans">
+    <div class="wrap">
+      <SectionHead title={c.plans.title} id="plans" />
+      <ul class="plans" role="list">
+        {
+          c.planList.map((p) => (
+            <li>
+              <h3 class="h3">{p.t}</h3>
+              <p class="muted">{p.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} specimen="cockroach" />
+</Base>
+
+<style>
+  .qcta {
+    margin-block-start: var(--space-xl);
+  }
+  .plans {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .plans li {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: var(--space-l);
+    border: var(--hairline);
+    background: var(--paper);
+  }
+  @media (min-width: 56rem) {
+    .plans {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

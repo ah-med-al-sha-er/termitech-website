@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { href, t, type Lang } from '../i18n';
+import { waHref } from '../lib/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = t(lang);
+const c = {
+  en: {
+    title: 'Thank you | Termitech',
+    h1: 'We have received your request',
+    lead: 'Thank you. Our sales team will be in touch shortly. For anything urgent, message us on WhatsApp.',
+    back: 'Back to the home page',
+  },
+  ar: {
+    title: 'شكراً لك | تيرميتك',
+    h1: 'تسلّمنا طلبك',
+    lead: 'شكراً لك. سيتواصل معك فريق المبيعات قريباً، وللأمور العاجلة راسلنا عبر واتساب.',
+    back: 'العودة إلى الصفحة الرئيسية',
+  },
+}[lang];
+---
+
+<Base lang={lang} route="/contact/thanks/" title={c.title} description={c.lead} noindex>
+  <section class="section">
+    <div class="wrap thanks">
+      <span class="tick"><Icon name="check" size={36} /></span>
+      <h1 class="h1">{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <div class="cluster">
+        <a class="btn btn--dark" href={waHref(lang)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />{u.cta.whatsapp}</a>
+        <a class="btn btn--ghost" href={href(lang, '/')}>{c.back}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+    max-width: 48rem;
+    min-height: 50vh;
+    align-content: center;
+  }
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--white);
+    animation: pop 420ms var(--ease-spring) both;
+  }
+  @keyframes pop {
+    from {
+      scale: 0.4;
+      opacity: 0;
+    }
+  }
+  .cluster {
+    margin-block-start: var(--space-s);
+  }
+</style>

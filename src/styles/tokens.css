@@ -1,0 +1,97 @@
+/*
+ * DESIGN TOKENS — Termitech
+ * Every colour, size and timing used on the site comes from here.
+ * See docs/DESIGN-SYSTEM.md for usage rules.
+ */
+
+:root {
+  /* ── Brand ─────────────────────────────────────────────── */
+  --red: #ce1619;            /* Termitech Red — sampled from the master logo file */
+  --red-deep: #a80f13;       /* hover / pressed */
+  --red-tint: #fbeceb;       /* quiet highlight surfaces */
+  --red-line: #eab5b2;       /* hairlines on tinted surfaces */
+
+  /* ── Warm neutrals ─────────────────────────────────────── */
+  --ink: #17140f;            /* primary text, 16.6:1 on paper */
+  --ink-2: #4a453e;          /* secondary text, 8.5:1 on paper */
+  --ink-3: #6e685f;          /* labels & captions, 5:1 on paper */
+  --paper: #f6f3ee;          /* page background */
+  --paper-2: #eee9e0;        /* alternate bands */
+  --white: #ffffff;          /* raised surfaces & fields */
+  --line: #ddd6ca;           /* hairlines */
+  --line-strong: #c4bbab;    /* field borders, dividers */
+
+  /* ── Night (dark bands) ────────────────────────────────── */
+  --night: #17140f;
+  --night-2: #221e18;
+  --night-line: #3b352c;
+  --on-night: #f6f3ee;
+  --on-night-2: #b8b0a2;     /* 8:1 on night */
+  --red-on-night: #f2564f;   /* brand red, lifted for small text on night (5.4:1) */
+
+  /* ── Type ──────────────────────────────────────────────── */
+  --font-latin: 'Plex Sans', 'Plex Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-arabic: 'Plex Sans Arabic', 'Plex Sans', 'Geeza Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-body: var(--font-latin);
+
+  /* Fluid scale — minimum at 360px, maximum at 1440px */
+  --step--2: 0.75rem;
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --step-1: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
+  --step-2: clamp(1.3125rem, 1.19rem + 0.56vw, 1.6875rem);
+  --step-3: clamp(1.625rem, 1.39rem + 1.04vw, 2.3125rem);
+  --step-4: clamp(2rem, 1.58rem + 1.85vw, 3.25rem);
+  --step-5: clamp(2.375rem, 1.73rem + 2.87vw, 4.3125rem);
+  --step-6: clamp(2.75rem, 1.72rem + 4.6vw, 5.875rem);
+
+  --leading-tight: 1.08;
+  --leading-head: 1.15;
+  --leading-body: 1.6;
+  --tracking-head: -0.022em;
+
+  /* ── Space & layout ────────────────────────────────────── */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+  --section: clamp(4rem, 2.6rem + 6.2vw, 8rem);
+  --gutter: clamp(1.25rem, 0.55rem + 3.1vw, 3rem);
+  --max: 82rem;              /* 1312px */
+  --measure: 36rem;          /* comfortable line length */
+  --header-h: 4.5rem;
+
+  /* ── Shape ─────────────────────────────────────────────── */
+  --radius: 3px;
+  --radius-l: 8px;
+  --hairline: 1px solid var(--line);
+  --slant: -12deg;           /* the italic angle of the TERMITECH wordmark */
+
+  /* ── Motion ────────────────────────────────────────────── */
+  /* Quick and decisive: things respond within a frame or two of a tap, settle fast and
+     never make the visitor wait. See src/styles/motion.css for how these are used. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);          /* general UI transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* entrances, page changes */
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);        /* exits */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* release after a press (slight overshoot) */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 70ms;   /* pressing down */
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-page: 280ms;   /* page-to-page transitions */
+  --dur-slow: 600ms;
+}
+
+/* Arabic typography: no letter-spacing, taller lines, slightly larger body. */
+:root:lang(ar) {
+  --font-body: var(--font-arabic);
+  --leading-tight: 1.3;
+  --leading-head: 1.4;
+  --leading-body: 1.9;
+  --tracking-head: 0;
+}

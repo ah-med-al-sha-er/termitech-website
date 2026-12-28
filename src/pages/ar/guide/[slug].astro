@@ -1,0 +1,11 @@
+---
+import Pest from '../../../views/Pest.astro';
+import { PESTS, type Pest as P } from '../../../data/pests';
+
+export function getStaticPaths() {
+  return PESTS.map((pest) => ({ params: { slug: pest.slug }, props: { pest } }));
+}
+const { pest } = Astro.props as { pest: P };
+---
+
+<Pest lang="ar" pest={pest} />

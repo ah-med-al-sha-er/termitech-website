@@ -1,0 +1,20 @@
+# Termitech agent endpoint: deploy with `npx wrangler deploy` from this folder (docs/AGENTS.md).
+name = "termitech-agents"
+main = "worker.ts"
+compatibility_date = "2026-10-01"
+
+[vars]
+TO_EMAIL = "info@termitech.ae"
+# Resend's shared sender works without DNS changes, but only delivers to the address the Resend account
+# was opened with: open it with info@termitech.ae. After verifying termitech.ae in Resend, use for example
+# "Termitech website <website@termitech.ae>".
+FROM_EMAIL = "Termitech website <onboarding@resend.dev>"
+
+# At most five requests a minute from one address.
+[[ratelimits]]
+name = "QUOTE_LIMIT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Once termitech.ae's DNS is on Cloudflare, serve the endpoint from the company's own domain:
+# routes = [{ pattern = "agents.termitech.ae", custom_domain = true }]

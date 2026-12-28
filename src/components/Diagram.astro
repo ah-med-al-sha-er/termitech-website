@@ -1,0 +1,117 @@
+---
+import pre from '../assets/diagrams/pre-construction-3d.svg?raw';
+import post from '../assets/diagrams/post-construction-3d.svg?raw';
+import type { Lang } from '../i18n';
+
+interface Props {
+  /** Both drawings are isometric cutaways (tools/illustrations/iso_pre.py, iso_post.py). */
+  name: 'pre-construction' | 'post-construction';
+  lang: Lang;
+}
+const { name, lang } = Astro.props;
+
+const text = {
+  'pre-construction': {
+    en: {
+      title: 'Pre-construction soil treatment',
+      legend: [
+        'Foundation base: the floor and sides of each excavation are treated before footings are cast.',
+        'Backfill: soil around foundations and walls is treated as it goes back in.',
+        'Under the slab: the final soil layer is treated before the floor slab is poured.',
+      ],
+    },
+    ar: {
+      title: 'معالجة التربة قبل البناء',
+      legend: [
+        'قاعدة الأساسات: يُعالَج قاع الحفريات وجوانبها قبل صب القواعد.',
+        'الردم: تُعالَج التربة حول الأساسات والجدران أثناء الردم.',
+        'أسفل البلاطة: تُعالَج طبقة التربة النهائية قبل صب البلاطة الأرضية.',
+      ],
+    },
+  },
+  'post-construction': {
+    en: {
+      title: 'Drill-and-inject treatment of an existing building',
+      legend: [
+        'Small holes are drilled through the floor along the foot of the walls.',
+        'Termiticide is injected through each hole into the soil beneath, where the colony is active.',
+        'Optional radar detection checks for activity inside the walls.',
+        'Optional bait stations in the ground monitor activity around the building.',
+      ],
+    },
+    ar: {
+      title: 'المعالجة بالثقب والحقن في مبنى قائم',
+      legend: [
+        'نُحدث ثقوباً صغيرة في الأرضية على امتداد أسفل الجدران.',
+        'نحقن مبيد النمل الأبيض عبر كل ثقب في التربة أسفلها، حيث تنشط المستعمرة.',
+        'كشف اختياري بالرادار للتحقق من النشاط داخل الجدران.',
+        'محطات طُعوم اختيارية في الأرض لمراقبة النشاط حول المبنى.',
+      ],
+    },
+  },
+}[name][lang];
+
+const svg = ({ 'pre-construction': pre, 'post-construction': post } as const)[name].replace(
+  'class="diagram"',
+  `class="diagram" role="img" aria-label="${text.title.replace(/"/g, '&quot;')}" focusable="false"`,
+);
+---
+
+<figure class="dg">
+  <div class="dg__sheet">
+    <Fragment set:html={svg} />
+  </div>
+  <figcaption>
+    <ol role="list">
+      {
+        text.legend.map((l, i) => (
+          <li>
+            <span class="dg__n num">{i + 1}</span>
+            <span>{l}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </figcaption>
+</figure>
+
+<style>
+  .dg {
+    margin: 0;
+  }
+  .dg__sheet {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    overflow: hidden;
+  }
+  .dg__sheet :global(.soil-bg) {
+    fill: var(--paper-2);
+  }
+  figcaption {
+    margin-block-start: var(--space-s);
+  }
+  ol {
+    display: grid;
+    gap: 0.55rem;
+    margin-block-start: var(--space-s);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+  .dg__n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.6875rem;
+    translate: 0 -1px;
+  }
+</style>

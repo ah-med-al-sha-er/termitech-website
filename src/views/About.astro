@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const c = {
+  en: {
+    title: 'About Termitech | Pest control in the UAE since 1996',
+    description:
+      'Termitech Pest Control L.L.C. has controlled termites and other pests in the UAE since 1996. Based in Dubai, licensed in Dubai, Abu Dhabi and Sharjah.',
+    h1: 'About Termitech',
+    lead: 'Termitech is a pest control company based in Dubai and licensed in Dubai, Abu Dhabi and Sharjah.',
+    story: {
+      title: 'Our story',
+      text: [
+        'We began operations in Dubai in 1996 and later expanded to Abu Dhabi, Sharjah and the wider UAE, serving thousands of homes and businesses along the way.',
+        'More than 20 contractors now use us regularly for pre-construction termite treatment. A renewed management team has brought new investment into the company, with a focus on staff training and newer termite control methods.',
+      ],
+    },
+    how: {
+      title: 'How we work',
+      text: [
+        'We inspect before we treat, so we know what we are dealing with and where it comes from. We use municipality-approved products, tell you how to prepare, and come back to check the result when the treatment calls for it.',
+        'Pre-construction termite treatment comes with a warranty certificate on completion.',
+      ],
+    },
+  },
+  ar: {
+    title: 'من نحن | تيرميتك لمكافحة الحشرات في الإمارات منذ 1996',
+    description: 'تكافح تيرميتك لمكافحة الحشرات ذ.م.م النمل الأبيض وسائر الآفات في الإمارات منذ عام 1996. مقرّها دبي، وهي مرخّصة في دبي وأبوظبي والشارقة.',
+    h1: 'عن تيرميتك',
+    lead: 'تيرميتك شركة لمكافحة الآفات مقرّها دبي، وهي مرخّصة في دبي وأبوظبي والشارقة.',
+    story: {
+      title: 'قصتنا',
+      text: [
+        'بدأنا أعمالنا في دبي عام 1996، ثم توسّعنا إلى أبوظبي والشارقة وسائر الإمارات، وخدمنا على مدى هذه السنوات آلاف المنازل والمنشآت.',
+        'يعتمد علينا اليوم أكثر من 20 مقاولاً بصورة منتظمة في معالجة النمل الأبيض قبل البناء. وقد جاءت إدارة متجدّدة باستثمار جديد في الشركة، مع اهتمام بتدريب الكوادر وبأساليب أحدث لمكافحة النمل الأبيض.',
+      ],
+    },
+    how: {
+      title: 'طريقة عملنا',
+      text: [
+        'نعاين قبل أن نعالج، لنعرف ما نتعامل معه ومن أين يأتي. نستخدم منتجات معتمدة من البلدية، ونرشدك إلى طريقة التحضير، ونعود للتحقق من النتيجة متى تطلّبت المعالجة ذلك.',
+        'ونُصدر شهادة ضمان عند إنجاز معالجة النمل الأبيض قبل البناء.',
+      ],
+    },
+  },
+}[lang];
+---
+
+<Base lang={lang} route="/about/" title={c.title} description={c.description}>
+  <PageHead title={c.h1} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap two">
+      {
+        [c.story, c.how].map((b, n) => (
+          <div class="prose">
+            <SectionHead title={b.title} id={n === 0 ? 'story' : 'how'} />
+            {b.text.map((t) => (
+              <p>{t}</p>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand lang={lang} specimen="ant" />
+</Base>
+
+<style>
+  .two {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  @media (min-width: 60rem) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+  .prose p {
+    max-width: 36rem;
+    color: var(--ink-2);
+  }
+  .prose p + p {
+    margin-block-start: var(--space-s);
+  }
+</style>

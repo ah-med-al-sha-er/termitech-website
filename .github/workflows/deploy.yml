@@ -1,0 +1,50 @@
+# Builds the site with Astro and publishes it to GitHub Pages on every push to main.
+# Actions are pinned to full commit SHAs (supply-chain hardening); Dependabot keeps them current.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: read the code, write the Pages deployment, and mint the OIDC token Pages requires.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cancel a deployment that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install, type-check, build and upload the site
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
+        with:
+          node-version: 24
+        env:
+          # Public form key, stored as a repository *variable* (Settings → Secrets and variables → Actions → Variables).
+          PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ vars.WEB3FORMS_ACCESS_KEY }}
+          # Optional, see docs/AGENTS.md: the agent endpoint's address and the WebMCP origin-trial token.
+          PUBLIC_AGENT_API_URL: ${{ vars.AGENT_API_URL }}
+          PUBLIC_WEBMCP_TOKEN: ${{ vars.WEBMCP_TOKEN }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

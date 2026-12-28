@@ -1,0 +1,99 @@
+---
+/**
+ * 404 — GitHub Pages serves this single file for every missing URL,
+ * so it speaks both languages.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../i18n';
+---
+
+<Base lang="en" route="/" title="Page not found | الصفحة غير موجودة" description="The page you were looking for could not be found." noindex>
+  <section class="section">
+    <div class="wrap nf">
+      <figure class="empty" aria-hidden="true">
+        <div class="sheet">
+          <span class="q">404</span>
+        </div>
+      </figure>
+
+      <div class="msgs">
+        <div class="msg">
+          <h1 class="h2">This page could not be found</h1>
+          <p class="muted">The link may be out of date, or the page may have moved.</p>
+          <div class="cluster">
+            <a class="btn" href={href('en', '/')}>Home <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={href('en', '/services/')}>Services</a>
+            <a class="btn btn--ghost" href={href('en', '/contact/')}>Contact</a>
+          </div>
+        </div>
+        <div class="msg" lang="ar" dir="rtl">
+          <h2 class="h2">لم نتمكن من العثور على هذه الصفحة</h2>
+          <p class="muted">ربما يكون الرابط قديماً، أو نُقلت الصفحة إلى مكان آخر.</p>
+          <div class="cluster">
+            <a class="btn" href={href('ar', '/')}>الرئيسية <Icon name="arrow" class="mirror" /></a>
+            <a class="btn btn--ghost" href={href('ar', '/services/')}>الخدمات</a>
+            <a class="btn btn--ghost" href={href('ar', '/contact/')}>تواصل معنا</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .nf {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+  .empty {
+    margin: 0;
+    max-width: 22rem;
+  }
+  .sheet {
+    --grid: color-mix(in srgb, var(--line) 60%, transparent);
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background-color: var(--white);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 1px dashed var(--ink-3);
+  }
+  .q {
+    font-size: var(--step-6);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -0.03em;
+    color: var(--red);
+  }
+  .msgs {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .msg {
+    display: grid;
+    gap: var(--space-s);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--ink);
+  }
+  .msg[lang='ar'] {
+    font-family: var(--font-arabic);
+  }
+  .msg[lang='ar'] .h2 {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  .msg :global(.mirror) {
+    transform: scaleX(-1);
+  }
+</style>

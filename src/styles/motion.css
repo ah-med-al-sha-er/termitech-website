@@ -1,0 +1,135 @@
+/*
+ * MOTION — how the site responds when something is clicked or tapped.
+ *
+ * Principles
+ *   1. Respond immediately: a pressed control reacts within one frame (--dur-press).
+ *   2. Settle fast: nothing takes longer than ~300 ms, and nothing blocks the visitor.
+ *   3. Move with meaning: a pest card grows into its guide entry, a service name
+ *      travels into the page title. Everything else simply fades and rises.
+ *   4. Respect "reduce motion": every effect below switches off.
+ *
+ * Shared elements are named on demand by src/scripts/transitions.ts (only the link
+ * that was actually followed), so pages never carry dozens of competing names.
+ */
+
+/* ── Page-to-page transitions (cross-document View Transitions) ───────── */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 120ms var(--ease-in) both;
+}
+::view-transition-new(root) {
+  animation: vt-in var(--dur-page) var(--ease-out) 50ms both;
+}
+
+/* Header and mobile bar stay put while the page changes beneath them. */
+::view-transition-group(site-header),
+::view-transition-group(mobile-bar) {
+  animation-duration: var(--dur-page);
+}
+
+/* A specimen plate grows from its card into the entry it opens (and back). */
+::view-transition-group(vt-plate) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(vt-plate),
+::view-transition-new(vt-plate) {
+  animation-duration: 240ms;
+}
+
+/* A service name travels from the list into the page title. The text is not scaled
+   (that would blur it); the small and large versions cross-fade along the path. */
+::view-transition-group(vt-title) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(vt-title),
+::view-transition-new(vt-title) {
+  height: 100%;
+  width: auto;
+  object-fit: none;
+  object-position: left top;
+  animation-duration: 200ms;
+}
+:root[dir='rtl']::view-transition-old(vt-title),
+:root[dir='rtl']::view-transition-new(vt-title) {
+  object-position: right top;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ── Pressed states ───────────────────────────────────────────────────── */
+@layer components {
+  /* Anything you tap: buttons, cards, list rows, chips. Pressing scales it down at once;
+     letting go springs it back. `scale` composes with any transform a component uses. */
+  .btn,
+  .tap {
+    transition-property: background-color, border-color, color, box-shadow, scale;
+    transition-duration: var(--dur);
+    transition-timing-function: var(--ease), var(--ease), var(--ease), var(--ease), var(--ease-spring);
+  }
+  .btn:active,
+  .tap:active {
+    scale: var(--press, 0.97);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out);
+  }
+  /* Large surfaces move less, so the press reads as a nudge rather than a shrink. */
+  .tap--wide {
+    --press: 0.985;
+  }
+
+  /* Text links: a short, firm dim on press. */
+  a:not(.btn, .tap):active {
+    opacity: 0.7;
+  }
+
+  /* Arrow links: the arrow leads, the underline draws in. */
+  .link-arrow:active svg {
+    transform: translateX(6px);
+  }
+  :root[dir='rtl'] .link-arrow:active svg {
+    transform: translateX(-6px) scaleX(-1);
+  }
+}
+
+/* ── Accordions (FAQ): open and close smoothly where supported ─────────── */
+@supports selector(::details-content) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size var(--dur) var(--ease-out),
+      content-visibility var(--dur) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  .btn:active,
+  .tap:active {
+    scale: none;
+  }
+}

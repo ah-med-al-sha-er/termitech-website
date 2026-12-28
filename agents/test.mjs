@@ -1,0 +1,44 @@
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// node agents/test.mjs — runs the agent endpoint against a stubbed email service. No accounts needed.
+const out = join(tmpdir(), 'termitech-worker.mjs');
+const entry = fileURLToPath(new URL('./worker.ts', import.meta.url));
+execFileSync('npx', ['--yes', 'esbuild', entry, '--bundle', '--format=esm', '--platform=neutral', `--outfile=${out}`, '--log-level=warning'], { stdio: 'inherit' });
+const { default: worker } = await import(out);
+const sent = [];
+globalThis.fetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response('{"id":"x"}', { status: 200 }); };
+const env = { RESEND_API_KEY: 'test', TO_EMAIL: 'info@termitech.ae', FROM_EMAIL: 'Termitech website <onboarding@resend.dev>' };
+const call = async (path, body, headers = {}) => {
+  const res = await worker.fetch(new Request('https://agents.example' + path, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', 'User-Agent': 'TestAgent/1.0', ...headers } }), env);
+  const text = await res.text(); return [res.status, text ? JSON.parse(text) : null];
+};
+const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
+let [s, r] = await call('/mcp', { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
+ok(s === 200 && r.result.protocolVersion === '2025-06-18' && r.result.capabilities.tools, 'initialize negotiates version');
+[s, r] = await call('/mcp', { jsonrpc: '2.0', method: 'notifications/initialized' });
+ok(s === 202 && r === null, 'notification gets 202');
+[s, r] = await call('/mcp', { jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'MCP-Protocol-Version': '2025-06-18' });
+ok(s === 200 && r.result.tools[0].name === 'request_quote' && r.result.tools[0].inputSchema.properties.service.enum.includes('termite-control'), 'tools/list returns request_quote with service slugs');
+const args = { name: 'Sara Ahmed', phone: '050 123 4567', emirate: 'dubai', service: 'termite-control', property_type: 'home', details: 'Mud tubes on the kitchen wall', contact_consent: true, email: 'sara@example.com' };
+[s, r] = await call('/mcp', { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'request_quote', arguments: args } });
+ok(s === 200 && r.result.isError === false && /Sara Ahmed on \+971501234567/.test(r.result.content[0].text), 'tools/call sends: ' + r.result.content[0].text);
+ok(sent.length === 1 && sent[0].body.to[0] === 'info@termitech.ae' && sent[0].body.reply_to === 'sara@example.com' && /Termite control, Dubai/.test(sent[0].body.subject), 'email to info@ with reply-to and subject: ' + sent[0].body.subject);
+console.log('---- email body ----\n' + sent[0].body.text + '\n--------------------');
+[s, r] = await call('/mcp', { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'request_quote', arguments: { ...args, contact_consent: false } } });
+ok(r.result.isError === true && /contact_consent/.test(r.result.content[0].text), 'refuses without consent');
+[s, r] = await call('/mcp', { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'request_quote', arguments: { ...args, phone: '12345' } } });
+ok(r.result.isError === true && /UAE number/.test(r.result.content[0].text), 'rejects a non-UAE phone');
+[s, r] = await call('/mcp', { jsonrpc: '2.0', id: 6, method: 'nope' });
+ok(r.error?.code === -32601, 'unknown method -> -32601');
+[s, r] = await call('/mcp', '{bad json');
+ok(s === 400 && r.error.code === -32700, 'bad JSON -> parse error');
+[s, r] = await call('/mcp', { jsonrpc: '2.0', id: 7, method: 'ping' }, { 'MCP-Protocol-Version': '1999-01-01' });
+ok(s === 400, 'unsupported protocol header -> 400');
+[s, r] = await call('/quote', { ...args, service: 'cleaning-disinfection', phone: '+971 4 229 4647', email: '' });
+ok(s === 200 && r.ok, 'plain /quote works with a landline: ' + r.message);
+[s, r] = await call('/quote', { ...args, service: 'gardening' });
+ok(s === 400 && /service must be one of/.test(r.error), '/quote rejects unknown service');
+const get = await worker.fetch(new Request('https://agents.example/mcp'), env); ok(get.status === 405, 'GET /mcp -> 405');

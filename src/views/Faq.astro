@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import type { Lang } from '../i18n';
+import { FAQ } from '../data/faq';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const c = {
+  en: {
+    title: 'Frequently asked questions about pest control | Termitech',
+    description: 'Answers about quotes, inspections, treatment safety, service contracts, warranty certificates and pre-construction termite treatment with Termitech Pest Control.',
+    h1: 'Frequently asked questions',
+    lead: 'If your question is not here, message us on WhatsApp and we will help.',
+  },
+  ar: {
+    title: 'الأسئلة الشائعة حول مكافحة الآفات | تيرميتك',
+    description: 'إجابات حول عروض الأسعار والمعاينة وسلامة المعالجات وعقود الخدمة وشهادات الضمان ومعالجة النمل الأبيض قبل البناء لدى تيرميتك لمكافحة الحشرات.',
+    h1: 'الأسئلة الشائعة',
+    lead: 'إن لم تجد سؤالك هنا، راسلنا عبر واتساب وسنساعدك.',
+  },
+}[lang];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.flatMap((g) => g.items).map((it) => ({
+    '@type': 'Question',
+    name: it.q[lang],
+    acceptedAnswer: { '@type': 'Answer', text: it.a[lang] },
+  })),
+};
+---
+
+<Base lang={lang} route="/faq/" title={c.title} description={c.description} jsonLd={[faqLd]}>
+  <PageHead title={c.h1} lead={c.lead} layout="single" />
+  <section class="section">
+    <div class="wrap groups">
+      {
+        FAQ.map((g, i) => (
+          <section class="group" aria-labelledby={`g${i}`}>
+            <h2 class="group__h" id={`g${i}`}>
+              {g.title[lang]}
+            </h2>
+            <FaqList lang={lang} items={g.items} group={`faq-g${i}`} />
+          </section>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand lang={lang} specimen="mosquito" />
+</Base>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+  .group {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .group__h {
+    font-size: var(--step-2);
+  }
+  @media (min-width: 64rem) {
+    .group__h {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-l));
+      align-self: start;
+      padding-block-start: 1rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .group {
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: var(--space-2xl);
+    }
+  }
+</style>

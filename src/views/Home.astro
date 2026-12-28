@@ -1,0 +1,471 @@
+---
+import pre3d from '../assets/diagrams/pre-construction-3d.svg?raw';
+import post3d from '../assets/diagrams/post-construction-3d.svg?raw';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import InspectionLens from '../components/InspectionLens.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import Plate from '../components/Plate.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import { href, t, type Lang } from '../i18n';
+import { COMPANY, FEATURES } from '../config/site';
+import { PESTS } from '../data/pests';
+import { CLIENTS } from '../data/clients';
+import { waHref } from '../lib/contact';
+import { businessSchema } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = t(lang);
+const contractors = COMPANY.regularContractClients.replace('+', '');
+
+const c = {
+  en: {
+    title: 'Termite and pest control in the UAE since 1996 | Termitech',
+    description:
+      'Termite and pest control for homes, businesses and construction projects since 1996. Licensed in Dubai, Abu Dhabi and Sharjah.',
+    h1: 'Termite and pest control since 1996',
+    lead: 'We treat homes, businesses and building sites across the UAE, and are licensed in Dubai, Abu Dhabi and Sharjah.',
+    howQuote: 'How quotes work',
+    s1: { title: 'What we provide' },
+    s2: {
+      title: 'Termite control is our bread and butter',
+      lead: 'Since 1996 we have protected buildings across the UAE from termites, both before construction and after.',
+      pre: { t: 'Before construction', d: 'We treat the soil under and around a new building at each stage of construction, and issue a warranty certificate on completion.' },
+      post: { t: 'After construction', d: 'In a finished building we find where termites are active, then inject termiticide into the soil through small holes drilled in the floor.' },
+      more: 'More about termite control',
+    },
+    s3: {
+      title: 'How we work',
+      steps: [
+        { t: 'Tell us what you’ve seen', d: 'Call, message or send a photo. We arrange a visit at a time that suits you.' },
+        { t: 'Inspection', d: 'We identify the pest, where it is coming from and how far it has spread.' },
+        { t: 'Treatment', d: 'We tell you how to prepare, then treat with municipality-approved products.' },
+        { t: 'Follow-up', d: 'We check the result and advise on keeping pests out.' },
+      ],
+    },
+    s4: {
+      title: 'Who we work with',
+      cards: [
+        { i: 'home', t: 'Homes', d: 'Apartments and villas, with advice on keeping children and pets safe during treatment.', l: 'Home services', h: '/services/' },
+        { i: 'building', t: 'Businesses', d: 'Offices, supermarkets, warehouses, schools and healthcare facilities, usually on a scheduled programme.', l: 'Commercial pest control', h: '/business/' },
+        { i: 'hardhat', t: 'Construction', d: `Pre-construction termite treatment, used regularly by more than ${contractors} contractors.`, l: 'For contractors', h: '/business/#contractors' },
+      ],
+    },
+    s5: { title: 'Know what you’re dealing with', lead: 'How to recognise common pests in the UAE and keep them out.' },
+    clients: 'Clients',
+  },
+  ar: {
+    title: 'مكافحة النمل الأبيض والآفات في الإمارات منذ 1996 | تيرميتك',
+    description:
+      'تيرميتك: مكافحة النمل الأبيض والآفات للمنازل والمنشآت التجارية ومشاريع البناء منذ عام 1996. مرخّصة في دبي وأبوظبي والشارقة.',
+    h1: 'مكافحة النمل الأبيض والآفات منذ عام 1996',
+    lead: 'نعالج المنازل والمنشآت ومواقع البناء في مختلف أنحاء الإمارات، ولدينا تراخيص في دبي وأبوظبي والشارقة.',
+    howQuote: 'كيف نُعدّ عروض الأسعار',
+    s1: { title: 'ما نقدّمه' },
+    s2: {
+      title: 'مكافحة النمل الأبيض صميم عملنا',
+      lead: 'منذ عام 1996 نحمي المباني في الإمارات من النمل الأبيض، قبل البناء وبعده.',
+      pre: { t: 'قبل البناء', d: 'نعالج التربة أسفل المبنى الجديد وحوله في كل مرحلة من مراحل الإنشاء، ونُصدر شهادة ضمان عند الإنجاز.' },
+      post: { t: 'بعد البناء', d: 'في المبنى القائم نحدد مكان نشاط النمل الأبيض، ثم نحقن مبيده في التربة عبر ثقوب صغيرة في الأرضية.' },
+      more: 'المزيد عن مكافحة النمل الأبيض',
+    },
+    s3: {
+      title: 'طريقة عملنا',
+      steps: [
+        { t: 'أخبرنا بما لاحظته', d: 'اتصل بنا أو راسلنا أو أرسل صورة، وسنرتّب زيارة في الوقت الذي يناسبك.' },
+        { t: 'المعاينة', d: 'نحدد الآفة ومصدرها ومدى انتشارها.' },
+        { t: 'المعالجة', d: 'نرشدك إلى طريقة التحضير، ثم نعالج بمنتجات معتمدة من البلدية.' },
+        { t: 'المتابعة', d: 'نتحقق من النتيجة، وننصحك بما يمنع عودة الآفات.' },
+      ],
+    },
+    s4: {
+      title: 'عملاؤنا',
+      cards: [
+        { i: 'home', t: 'المنازل', d: 'الشقق والفلل، مع إرشادات للحفاظ على سلامة الأطفال والحيوانات الأليفة أثناء المعالجة.', l: 'خدمات المنازل', h: '/services/' },
+        { i: 'building', t: 'المنشآت التجارية', d: 'المكاتب ومحلات السوبرماركت والمستودعات والمدارس والمنشآت الصحية، وغالباً ضمن برنامج مجدول.', l: 'مكافحة الآفات للمنشآت', h: '/business/' },
+        { i: 'hardhat', t: 'مشاريع البناء', d: `معالجة النمل الأبيض قبل البناء، ويعتمد عليها أكثر من ${contractors} مقاولاً بصورة منتظمة.`, l: 'للمقاولين', h: '/business/#contractors' },
+      ],
+    },
+    s5: { title: 'اعرف ما تواجهه', lead: 'كيف تتعرّف على الآفات الشائعة في الإمارات وكيف تقي منها.' },
+    clients: 'عملاؤنا',
+  },
+}[lang];
+
+const featuredPests = ['termites', 'cockroaches', 'bed-bugs', 'mosquitoes', 'rodents', 'pigeons']
+  .map((s) => PESTS.find((p) => p.slug === s)!)
+  .filter(Boolean);
+const showClients = FEATURES.showClientLogos && CLIENTS.length > 0;
+/** The termite page's two cutaways, as decorative thumbnails (markers hidden in CSS). */
+const art = (svg: string) => svg.replace('class="diagram"', 'class="diagram" aria-hidden="true" focusable="false"');
+const duo = [
+  { id: 'pre-construction', art: art(pre3d), ...c.s2.pre },
+  { id: 'post-construction', art: art(post3d), ...c.s2.post },
+];
+---
+
+<Base lang={lang} route="/" title={c.title} description={c.description} jsonLd={[businessSchema(lang)]}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 class="display">{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="cluster hero__cta">
+          <a class="btn" href={href(lang, '/contact/')}>
+            {u.cta.book}
+            <Icon name="arrow" class="flip-rtl" />
+          </a>
+          <a class="btn btn--dark" href={waHref(lang)} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" />
+            {u.cta.whatsapp}
+          </a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <InspectionLens lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  {
+    showClients && (
+      <section class="clients" aria-label={c.clients}>
+        <div class="wrap clients__row">
+          {CLIENTS.map((cl) => (
+            <Image src={cl.logo} alt={cl.name} height={40} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- What we treat -->
+  <section class="section" aria-labelledby="what">
+    <div class="wrap">
+      <SectionHead title={c.s1.title} id="what" />
+      <ServiceIndex lang={lang} compact />
+      <p class="index-cta">
+        <a class="link-arrow" href={href(lang, '/services/#quote')}>
+          <span>{c.howQuote}</span>
+          <Icon name="arrow" class="flip-rtl" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Termite control -->
+  <section class="section band-night termite" aria-labelledby="termites">
+    <div class="wrap">
+      <SectionHead title={c.s2.title} lead={c.s2.lead} id="termites" />
+      <div class="duo">
+        {
+          duo.map((d) => (
+            <a class="duo__card tap tap--wide" href={href(lang, `/services/termite-control/#${d.id}`)}>
+              <div class="duo__art" set:html={d.art} />
+              <h3 class="h3">{d.t}</h3>
+              <p class="muted">{d.d}</p>
+              <Icon name="arrow" class="flip-rtl duo__go" />
+            </a>
+          ))
+        }
+      </div>
+      <p class="termite__more">
+        <a class="link-arrow" href={href(lang, '/services/termite-control/')}>
+          <span>{c.s2.more}</span>
+          <Icon name="arrow" class="flip-rtl" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="section" aria-labelledby="how">
+    <div class="wrap">
+      <SectionHead title={c.s3.title} id="how" />
+      <ol class="steps" role="list">
+        {
+          c.s3.steps.map((s, i) => (
+            <li>
+              <h3 class="h4">
+                <span class="step-n">{i + 1}</span>
+                {s.t}
+              </h3>
+              <p class="muted">{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Who we serve -->
+  <section class="section band-2" aria-labelledby="who">
+    <div class="wrap">
+      <SectionHead title={c.s4.title} id="who" />
+      <div class="cards">
+        {
+          c.s4.cards.map((card) => (
+            <a class="card tap tap--wide" href={href(lang, card.h)}>
+              <h3 class="h3">{card.t}</h3>
+              <p class="muted">{card.d}</p>
+              <span class="link-arrow">
+                <span>{card.l}</span>
+                <Icon name="arrow" class="flip-rtl" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Pest guide -->
+  <section class="section" aria-labelledby="guide">
+    <div class="wrap">
+      <div class="guide__head">
+        <SectionHead title={c.s5.title} lead={c.s5.lead} id="guide" />
+        <a class="btn btn--ghost" href={href(lang, '/guide/')}>
+          {u.cta.openGuide}
+          <Icon name="arrow" class="flip-rtl" />
+        </a>
+      </div>
+      <ul class="plates" role="list">
+        {
+          featuredPests.map((p) => (
+            <li>
+              <a href={href(lang, `/guide/${p.slug}/`)} class="plates__link tap" data-vt-link>
+                <Plate specimen={p.specimen} name={p.name[lang]} latin={p.latin} markers={false} vt="card" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .hero__copy .display {
+    max-width: 13ch;
+  }
+  :global(:root:lang(ar)) .hero__copy .display {
+    max-width: 15ch;
+  }
+  .hero__copy .lead {
+    margin-block-start: var(--space-m);
+    max-width: 34rem;
+  }
+  .hero__cta {
+    margin-block-start: var(--space-l);
+  }
+  @media (max-width: 30rem) {
+    .hero__cta .btn {
+      flex: 1 1 100%;
+    }
+  }
+  .hero__visual {
+    width: 100%;
+    max-width: 34rem;
+    justify-self: center;
+  }
+  @media (min-width: 60rem) {
+    .hero__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-2xl);
+    }
+    .hero__visual {
+      justify-self: end;
+    }
+  }
+
+  .clients__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-l);
+    padding-block: var(--space-l);
+  }
+
+  .index-cta {
+    margin-block-start: var(--space-l);
+  }
+
+  /* Termite band */
+  .duo {
+    display: grid;
+    gap: 1px;
+    margin-block-start: var(--space-xl);
+    background: var(--night-line);
+    border: 1px solid var(--night-line);
+  }
+  .duo__card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: var(--space-l);
+    padding-inline-end: calc(var(--space-l) + 2rem);
+    background: var(--night);
+    color: var(--on-night);
+    text-decoration: none;
+  }
+  .duo__card:hover {
+    background: var(--night-2);
+  }
+  .duo__card .h3 {
+    font-size: var(--step-1);
+  }
+  .duo__art {
+    margin-block-end: var(--space-s);
+    padding: var(--space-s);
+    background: var(--paper);
+  }
+  .duo__art :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .duo__art :global(.mk) {
+    display: none;
+  }
+  .duo__card :global(.duo__go) {
+    position: absolute;
+    top: var(--space-l);
+    inset-inline-end: var(--space-l);
+    color: var(--red-on-night);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .duo__card:hover :global(.duo__go) {
+    transform: translateX(4px);
+  }
+  :global([dir='rtl']) .duo__card:hover :global(.duo__go) {
+    transform: translateX(-4px) scaleX(-1);
+  }
+  .termite__more {
+    margin-block-start: var(--space-l);
+  }
+  @media (min-width: 40rem) {
+    .duo {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .steps li {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--ink);
+  }
+  .steps h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  @media (min-width: 40rem) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Audience cards */
+  .cards {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .card {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: var(--space-l);
+    background: var(--paper);
+    border: var(--hairline);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .card:hover {
+    border-color: var(--ink);
+    background: var(--white);
+  }
+  .card .link-arrow {
+    margin-block-start: var(--space-s);
+  }
+  @media (min-width: 56rem) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .card {
+      min-height: 18rem;
+    }
+    .card .link-arrow {
+      align-self: end;
+    }
+  }
+
+  /* Guide teaser */
+  .guide__head {
+    display: grid;
+    gap: var(--space-m);
+    align-items: end;
+    margin-block-end: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  }
+  .guide__head :global(.section-head) {
+    margin-block-end: 0;
+  }
+  .guide__head .btn {
+    justify-self: start;
+  }
+  @media (min-width: 56rem) {
+    .guide__head {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .plates {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-m) var(--space-s);
+  }
+  @media (min-width: 48rem) {
+    .plates {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-l);
+    }
+  }
+  .plates__link {
+    --press: 0.98;
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  @media (max-width: 30rem) {
+    .plates__link :global(.latin) {
+      display: none;
+    }
+  }
+</style>
