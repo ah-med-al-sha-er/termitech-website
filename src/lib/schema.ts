@@ -29,7 +29,7 @@ export function businessSchema(lang: Lang) {
     image: `${SITE_URL}/og/termitech-${lang}.png`,
     description:
       lang === 'ar'
-        ? 'مكافحة النمل الأبيض والآفات في الإمارات منذ عام 1996، بترخيص في دبي وأبوظبي والشارقة.'
+        ? 'مكافحة الحشرات والنمل الأبيض في الإمارات منذ عام 1996، بترخيص في دبي وأبوظبي والشارقة.'
         : 'Termite and pest control in the UAE since 1996, licensed in Dubai, Abu Dhabi and Sharjah.',
     slogan: 'Serving your tomorrow',
     telephone: tel(CONTACT.office.intl),
@@ -38,10 +38,18 @@ export function businessSchema(lang: Lang) {
     foundingDate: String(COMPANY.founded),
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Hor Al Anz East',
+      streetAddress: lang === 'ar' ? 'م05، مبنى الشيباني، شارع 26C، هور العنز شرق' : 'M05, Al Shaibani Building, 26C Street, Hor Al Anz East',
       addressLocality: 'Dubai',
       postOfficeBoxNumber: CONTACT.poBox,
       addressCountry: 'AE',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: CONTACT.geo.lat, longitude: CONTACT.geo.lng },
+    hasMap: CONTACT.mapsUrl,
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: CONTACT.hours.days,
+      opens: CONTACT.hours.opens,
+      closes: CONTACT.hours.closes,
     },
     areaServed: [
       { '@type': 'City', name: 'Dubai' },
@@ -75,6 +83,20 @@ export function businessSchema(lang: Lang) {
         itemOffered: { '@type': 'Service', name: s.name[lang], url: new URL(href(lang, `/services/${s.slug}/`), SITE_URL).href },
       })),
     },
+  };
+}
+
+/** Gives Google the site name to show above search results (home pages only). */
+export function websiteSchema(lang: Lang) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: 'Termitech',
+    alternateName: ['Termitech Pest Control', 'تيرميتك لمكافحة الحشرات'],
+    url: `${SITE_URL}/`,
+    inLanguage: lang,
+    publisher: { '@id': `${SITE_URL}/#business` },
   };
 }
 

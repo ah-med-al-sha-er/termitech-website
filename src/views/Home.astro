@@ -14,7 +14,7 @@ import { COMPANY, FEATURES } from '../config/site';
 import { PESTS } from '../data/pests';
 import { CLIENTS } from '../data/clients';
 import { waHref } from '../lib/contact';
-import { businessSchema } from '../lib/schema';
+import { businessSchema, websiteSchema } from '../lib/schema';
 
 interface Props {
   lang: Lang;
@@ -25,9 +25,9 @@ const contractors = COMPANY.regularContractClients.replace('+', '');
 
 const c = {
   en: {
-    title: 'Termite and pest control in the UAE since 1996 | Termitech',
+    title: 'Pest control in Dubai, Abu Dhabi and Sharjah | Termitech',
     description:
-      'Termite and pest control for homes, businesses and construction projects since 1996. Licensed in Dubai, Abu Dhabi and Sharjah.',
+      'Termite and pest control for homes, businesses and building sites since 1996. Licensed in Dubai, Abu Dhabi and Sharjah. Request a quote or message us on WhatsApp.',
     h1: 'Termite and pest control since 1996',
     lead: 'We treat homes, businesses and building sites across the UAE, and are licensed in Dubai, Abu Dhabi and Sharjah.',
     howQuote: 'How quotes work',
@@ -60,10 +60,10 @@ const c = {
     clients: 'Clients',
   },
   ar: {
-    title: 'مكافحة النمل الأبيض والآفات في الإمارات منذ 1996 | تيرميتك',
+    title: 'مكافحة الحشرات في دبي وأبوظبي والشارقة | تيرميتك',
     description:
-      'تيرميتك: مكافحة النمل الأبيض والآفات للمنازل والمنشآت التجارية ومشاريع البناء منذ عام 1996. مرخّصة في دبي وأبوظبي والشارقة.',
-    h1: 'مكافحة النمل الأبيض والآفات منذ عام 1996',
+      'مكافحة الحشرات والنمل الأبيض للمنازل والمنشآت ومواقع البناء منذ عام 1996. مرخّصون في دبي وأبوظبي والشارقة. اطلب عرض سعر أو راسلنا عبر واتساب.',
+    h1: 'مكافحة الحشرات والنمل الأبيض منذ عام 1996',
     lead: 'نعالج المنازل والمنشآت ومواقع البناء في مختلف أنحاء الإمارات، ولدينا تراخيص في دبي وأبوظبي والشارقة.',
     howQuote: 'كيف نُعدّ عروض الأسعار',
     s1: { title: 'ما نقدّمه' },
@@ -108,7 +108,7 @@ const duo = [
 ];
 ---
 
-<Base lang={lang} route="/" title={c.title} description={c.description} jsonLd={[businessSchema(lang)]}>
+<Base lang={lang} route="/" title={c.title} description={c.description} jsonLd={[websiteSchema(lang), businessSchema(lang)]}>
   <!-- Hero -->
   <section class="hero">
     <div class="wrap hero__grid">

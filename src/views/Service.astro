@@ -76,8 +76,9 @@ const c = {
   },
 }[lang];
 
-const longTitle = lang === 'ar' ? `${name} في دبي وأبوظبي والشارقة | تيرميتك` : `${name} in Dubai, Abu Dhabi and Sharjah | Termitech`;
-const title = longTitle.length <= 62 ? longTitle : lang === 'ar' ? `${name} في الإمارات | تيرميتك` : `${name} in the UAE | Termitech`;
+const metaName = s.metaName?.[lang] ?? name;
+const longTitle = lang === 'ar' ? `${metaName} في دبي وأبوظبي والشارقة | تيرميتك` : `${metaName} in Dubai, Abu Dhabi and Sharjah | Termitech`;
+const title = longTitle.length <= 62 ? longTitle : lang === 'ar' ? `${metaName} في دبي والإمارات | تيرميتك` : `${metaName} in Dubai and the UAE | Termitech`;
 /** Meta description: the intro, cut at a sentence end to stay within about 160 characters. */
 const intro = s.meta?.[lang] ?? s.intro[lang];
 const description = intro.length <= 160 ? intro : intro.slice(0, intro.lastIndexOf('.', 158) + 1) || intro;

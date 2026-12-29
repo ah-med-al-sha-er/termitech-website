@@ -26,7 +26,8 @@ const c = {
     email: 'Email',
     fax: 'Fax',
     visit: 'Head office',
-    address: ['Hor Al Anz East', 'Dubai, United Arab Emirates', `P.O. Box ${CONTACT.poBox}`],
+    address: ['M05, Al Shaibani Building', '26C Street, Hor Al Anz East', 'Dubai, United Arab Emirates', `P.O. Box ${CONTACT.poBox}`],
+    hours: 'Monday to Saturday, 8:00 am to 5:30 pm',
     directions: 'Get directions',
   },
   ar: {
@@ -41,7 +42,8 @@ const c = {
     email: 'البريد الإلكتروني',
     fax: 'الفاكس',
     visit: 'المكتب الرئيسي',
-    address: ['هور العنز شرق', 'دبي، الإمارات العربية المتحدة', `ص.ب. ${CONTACT.poBox}`],
+    address: ['م05، مبنى الشيباني', 'شارع 26C، هور العنز شرق', 'دبي، الإمارات العربية المتحدة', `ص.ب. ${CONTACT.poBox}`],
+    hours: 'من الاثنين إلى السبت، 8:00 صباحاً إلى 5:30 مساءً',
     directions: 'احصل على الاتجاهات',
   },
 }[lang];
@@ -87,6 +89,7 @@ const c = {
           <address>
             {c.address.map((l) => <span>{l}</span>)}
           </address>
+          <p>{c.hours}</p>
           <a class="link-arrow" href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
             <span>{c.directions}</span>
             <Icon name="arrow-up-right" class="flip-rtl" />

@@ -13,7 +13,7 @@ export const GET: APIRoute = () => {
     '',
     `> Termitech Pest Control L.L.C. is a leading termite and pest control company in the United Arab Emirates, known for the quality of its work. It was established in Dubai in ${COMPANY.founded}, is licensed in Dubai, Abu Dhabi and Sharjah, and works with homes, businesses and construction projects across the UAE. Prices are not published: every job is quoted, usually after a short inspection.`,
     '',
-    `- Head office: Hor Al Anz East, Dubai, UAE (P.O. Box ${CONTACT.poBox})`,
+    `- Head office: M05, Al Shaibani Building, 26C Street, Hor Al Anz East, Dubai, UAE (P.O. Box ${CONTACT.poBox}). Open Monday to Saturday, 8:00 am to 5:30 pm.`,
     `- Office: ${plain(CONTACT.office.intl)}`,
     `- WhatsApp: ${plain(CONTACT.whatsappLine.intl)} (https://wa.me/${CONTACT.whatsapp})`,
     `- Email: ${CONTACT.email}`,

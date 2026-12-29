@@ -3,7 +3,7 @@ import type { Lang } from '../i18n';
 
 const GREETING: Record<Lang, string> = {
   en: "Hello Termitech, I'd like a quote for pest control.",
-  ar: 'مرحباً تيرميتك، أود الحصول على عرض سعر لخدمات مكافحة الآفات.',
+  ar: 'مرحباً تيرميتك، أود الحصول على عرض سعر لخدمات مكافحة الحشرات.',
 };
 
 /** wa.me deep link with an optional prefilled message. Opens the app on mobile, WhatsApp Web on desktop. */

@@ -28,6 +28,8 @@ export interface Service {
   intro: L;
   /** Meta description, when the intro does not open with the service itself */
   meta?: L;
+  /** Search-result title, when people search for the pests rather than the service name */
+  metaName?: L;
   method: Step[];
   prep: L<string[]>;
   safety?: L;
@@ -48,11 +50,11 @@ export const SERVICES: Service[] = [
     },
     intro: {
       en: 'Termites live in colonies in the soil and feed on the timber in buildings. We treat the soil while a building goes up, and reach the colony beneath buildings that are already standing.',
-      ar: 'يعيش النمل الأبيض في مستعمرات داخل التربة، ويتغذى على أخشاب المباني. نعالج التربة أثناء إنشاء المبنى، ونصل إلى المستعمرة أسفل المباني القائمة.',
+      ar: 'يعيش النمل الأبيض، ويُعرف أيضاً بالرمة، في مستعمرات داخل التربة، ويتغذى على أخشاب المباني. نعالج التربة أثناء إنشاء المبنى، ونصل إلى المستعمرة أسفل المباني القائمة.',
     },
     meta: {
       en: 'Termite control in Dubai, Abu Dhabi and Sharjah: soil treatment for new buildings and drill-and-inject treatment for existing ones.',
-      ar: 'مكافحة النمل الأبيض في دبي وأبوظبي والشارقة: معالجة التربة للمباني الجديدة، والمعالجة بالثقب والحقن للمباني القائمة.',
+      ar: 'مكافحة النمل الأبيض (الرمة) في دبي وأبوظبي والشارقة: معالجة التربة للمباني الجديدة، والمعالجة بالثقب والحقن للمباني القائمة.',
     },
     method: [],
     prep: {
@@ -90,7 +92,7 @@ export const SERVICES: Service[] = [
     specimen: 'cockroach',
     pests: ['cockroaches', 'ants'],
     audiences: ['home', 'business'],
-    name: { en: 'General pest control', ar: 'مكافحة الآفات العامة' },
+    name: { en: 'General pest control', ar: 'مكافحة الحشرات العامة' },
     short: {
       en: 'Spray and gel bait for cockroaches and ants.',
       ar: 'الرش والطُّعم الهلامي لمكافحة الصراصير والنمل.',
@@ -98,6 +100,11 @@ export const SERVICES: Service[] = [
     intro: {
       en: 'We spray common areas and place gel bait in the cracks, cupboards and kitchen spaces where cockroaches and ants hide.',
       ar: 'نرشّ المساحات المشتركة، ونضع الطُّعم الهلامي في الشقوق والخزائن وأركان المطبخ التي تختبئ فيها الصراصير والنمل.',
+    },
+    metaName: { en: 'Cockroach and ant control', ar: 'مكافحة الصراصير والنمل' },
+    meta: {
+      en: 'Cockroach and ant control for homes and businesses in Dubai, Abu Dhabi and Sharjah, using spray and gel bait. Request a quote.',
+      ar: 'مكافحة الصراصير والنمل في المنازل والمنشآت في دبي وأبوظبي والشارقة، بالرش والطُّعم الهلامي. اطلب عرض سعر.',
     },
     method: [
       {
@@ -166,6 +173,10 @@ export const SERVICES: Service[] = [
       en: 'Bed bugs hide in mattress seams, bed frames and cracks close to where people sleep. We treat each hiding place directly, with low-odour products that do not stain.',
       ar: 'يختبئ بق الفراش في دروز المراتب وهياكل الأسرّة والشقوق القريبة من أماكن النوم. نعالج كل مخبأ مباشرة بمنتجات قليلة الرائحة لا تترك بقعاً.',
     },
+    meta: {
+      en: 'Bed bug treatment in Dubai, Abu Dhabi and Sharjah. We spray mattresses, furniture and cracks directly with low-odour products that do not stain.',
+      ar: 'مكافحة بق الفراش في دبي وأبوظبي والشارقة. نرشّ المراتب والأثاث والشقوق مباشرة بمنتجات قليلة الرائحة لا تترك بقعاً.',
+    },
     method: [
       {
         title: { en: 'Inspect', ar: 'المعاينة' },
@@ -226,6 +237,11 @@ export const SERVICES: Service[] = [
       en: 'We control house flies, fruit flies and mosquitoes with municipality-approved products. Treatment starts with the fly season and is repeated when needed.',
       ar: 'نكافح الذباب المنزلي وذباب الفاكهة والبعوض بمنتجات معتمدة من البلدية. تبدأ المعالجة مع بداية موسم الذباب وتتكرر عند الحاجة.',
     },
+    metaName: { en: 'Mosquito and fly control', ar: 'مكافحة البعوض والذباب' },
+    meta: {
+      en: 'Mosquito and fly control in Dubai, Abu Dhabi and Sharjah: fogging, misting and residual spray with municipality-approved products.',
+      ar: 'مكافحة البعوض والذباب في دبي وأبوظبي والشارقة بالرش الضبابي والرذاذ وبمنتجات معتمدة من البلدية.',
+    },
     method: [
       {
         title: { en: 'Fog and mist', ar: 'الرش الضبابي والرذاذ' },
@@ -277,6 +293,11 @@ export const SERVICES: Service[] = [
       en: 'Rats and mice contaminate food, gnaw wiring and breed quickly. We clear them with bait stations and traps.',
       ar: 'تلوّث الجرذان والفئران الطعام وتقضم الأسلاك وتتكاثر بسرعة. نتخلص منها بمحطات الطُّعوم والمصائد.',
     },
+    metaName: { en: 'Rat and mouse control', ar: 'مكافحة الفئران والقوارض' },
+    meta: {
+      en: 'Rat and mouse control in Dubai, Abu Dhabi and Sharjah: bait stations, traps and advice on sealing the gaps they use to get in.',
+      ar: 'مكافحة الفئران والجرذان في دبي وأبوظبي والشارقة بمحطات الطُّعوم والمصائد، مع إرشادات لسد منافذ دخولها.',
+    },
     method: [
       {
         title: { en: 'Bait stations', ar: 'محطات الطُّعوم' },
@@ -327,6 +348,10 @@ export const SERVICES: Service[] = [
     intro: {
       en: 'We keep snakes and lizards away with a granular repellent indoors and a municipality-approved treatment around the perimeter.',
       ar: 'نُبعد الثعابين والسحالي بمادة طاردة حبيبية في الداخل، ومعالجة معتمدة من البلدية حول المحيط الخارجي.',
+    },
+    meta: {
+      en: 'Snake and lizard control in Dubai and across the UAE: granular repellent indoors and a municipality-approved treatment around the property.',
+      ar: 'مكافحة الثعابين والسحالي في دبي والإمارات بمادة طاردة حبيبية في الداخل ومعالجة معتمدة من البلدية حول العقار.',
     },
     method: [
       {
@@ -383,6 +408,10 @@ export const SERVICES: Service[] = [
       en: 'A nest near a door, roof or AC unit puts people at risk of being stung. We remove accessible nests using municipality-approved methods, in full protective equipment.',
       ar: 'العش القريب من باب أو سطح أو وحدة تكييف يعرّض الناس لخطر اللسع. نزيل الأعشاش التي يمكن الوصول إليها بطرق معتمدة من البلدية وبمعدات الوقاية الكاملة.',
     },
+    meta: {
+      en: 'Bee and wasp nest removal in Dubai and across the UAE, by technicians in full protective equipment using municipality-approved methods.',
+      ar: 'إزالة أعشاش النحل والدبابير في دبي والإمارات على يد فنيين بمعدات الوقاية الكاملة وبطرق معتمدة من البلدية.',
+    },
     method: [
       {
         title: { en: 'Remove', ar: 'الإزالة' },
@@ -430,6 +459,11 @@ export const SERVICES: Service[] = [
     intro: {
       en: 'Pigeons foul facades, balconies and AC units, and their nests block drains. We remove the birds already present and fit deterrents that suit the building.',
       ar: 'يلوّث الحمام الواجهات والشرفات ووحدات التكييف، وتسد أعشاشه المصارف. نُبعد الطيور الموجودة ونركّب وسائل الردع المناسبة للمبنى.',
+    },
+    metaName: { en: 'Pigeon and bird control', ar: 'مكافحة الحمام والطيور' },
+    meta: {
+      en: 'Pigeon and bird control in Dubai, Abu Dhabi and Sharjah. We remove birds and fit spikes, nets or ultrasonic devices to keep them off the building.',
+      ar: 'مكافحة الحمام والطيور في دبي وأبوظبي والشارقة. نُبعد الطيور ونركّب الأشواك أو الشباك أو الأجهزة فوق الصوتية لمنع عودتها.',
     },
     method: [
       {
@@ -481,6 +515,10 @@ export const SERVICES: Service[] = [
       en: 'Stray cats around bins, car parks and accommodation cause hygiene and noise problems. We install cage traps and maintain them in line with municipal requirements.',
       ar: 'تسبب القطط الضالة حول حاويات النفايات ومواقف السيارات والمساكن مشكلات في النظافة وإزعاجاً. نركّب أقفاص الإمساك ونتابعها وفق متطلبات البلدية.',
     },
+    meta: {
+      en: 'Stray cat control in Dubai, Abu Dhabi and Sharjah. We install and maintain cage traps in line with municipal requirements.',
+      ar: 'مكافحة القطط الضالة في دبي وأبوظبي والشارقة. نركّب أقفاص الإمساك ونتابعها وفق متطلبات البلدية.',
+    },
     method: [
       {
         title: { en: 'Install', ar: 'التركيب' },
@@ -514,7 +552,11 @@ export const SERVICES: Service[] = [
     },
     intro: {
       en: 'Alongside pest control, we arrange deep cleaning, handover cleaning, hourly and residential cleaning, and disinfection through our partners. All products used are approved by the municipality.',
-      ar: 'إلى جانب مكافحة الآفات، نوفّر عبر شركائنا التنظيف العميق والتنظيف عند التسليم والتنظيف بالساعة وتنظيف المنازل، إضافة إلى التعقيم. وجميع المواد المستخدمة معتمدة من البلدية.',
+      ar: 'إلى جانب مكافحة الحشرات، نوفّر عبر شركائنا التنظيف العميق والتنظيف عند التسليم والتنظيف بالساعة وتنظيف المنازل، إضافة إلى التعقيم. وجميع المواد المستخدمة معتمدة من البلدية.',
+    },
+    meta: {
+      en: 'Deep, handover, hourly and residential cleaning and disinfection in Dubai and across the UAE, arranged through our partners.',
+      ar: 'التنظيف العميق وعند التسليم وبالساعة وتنظيف المنازل والتعقيم في دبي والإمارات، عبر شركائنا.',
     },
     method: [],
     prep: {

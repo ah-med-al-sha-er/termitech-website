@@ -36,7 +36,11 @@ export const CONTACT = {
   whatsapp: '971508881925',
   email: 'info@termitech.ae',
   poBox: '92966',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Termitech%20Pest%20Control%20Hor%20Al%20Anz%20East%20Dubai',
+  /** Address, position and hours match the company's Google Business Profile. Keep them identical. */
+  geo: { lat: 25.2812673, lng: 55.3542514 },
+  hours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:30' },
+  /** The Google Business Profile (map, directions and reviews). */
+  mapsUrl: 'https://www.google.com/maps?cid=5646800102133743773',
 } as const;
 
 /** Optional agent features, set as repository variables at build time (docs/AGENTS.md). */

@@ -63,7 +63,7 @@ export const FAQ: FaqGroup[] = [
     title: { en: 'Quotes and contracts', ar: 'عروض الأسعار والعقود' },
     items: [
       {
-        q: { en: 'How much does pest control cost?', ar: 'كم تبلغ تكلفة مكافحة الآفات؟' },
+        q: { en: 'How much does pest control cost?', ar: 'كم تبلغ تكلفة مكافحة الحشرات؟' },
         a: {
           en: 'It depends on the property and the problem, so we do not publish prices. Ask for a quote on WhatsApp or through our contact form; we usually prepare it after a short inspection.',
           ar: 'تعتمد التكلفة على العقار وطبيعة المشكلة، لذا لا ننشر الأسعار. اطلب عرض سعر عبر واتساب أو من خلال نموذج التواصل، ونُعدّه عادةً بعد معاينة قصيرة.',
