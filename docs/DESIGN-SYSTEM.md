@@ -228,4 +228,4 @@ Motion answers a tap or a click; nothing animates on its own except the hero len
   as "municipality-approved products, applied to required safety standards" — never "non-toxic" or "100%".
 - Arabic is written as Modern Standard Arabic for a professional UAE audience — natural phrasing, not word-for-word translation.
 - Button verbs: *Request a quote* / *اطلب عرض سعر*, *WhatsApp us* / *راسلنا عبر واتساب*, *Request a proposal* / *اطلب عرضاً*.
-- **No prices, rates or amounts anywhere** — the customer always asks for a quote.
+- **No prices, rates or amounts anywhere** — the customer always asks for a quote. Don't say on the site that prices are not published; just invite the quote.

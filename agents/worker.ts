@@ -38,7 +38,7 @@ const FALLBACK = 'Ask the person to message Termitech on WhatsApp (+971 50 888 1
 const INSTRUCTIONS =
   'Termitech Pest Control L.L.C. provides termite and pest control in the UAE (since 1996; licensed in Dubai, ' +
   'Abu Dhabi and Sharjah). Use request_quote to ask for a quote for a person, only with their agreement to be ' +
-  'contacted. Prices are not published: Termitech replies with a quote, usually after a short inspection. ' +
+  'contacted. Termitech replies with a quote, usually after a short inspection. ' +
   'Office +971 4 229 4647, WhatsApp +971 50 888 1925, info@termitech.ae, https://termitech.ae';
 
 const TOOL = {

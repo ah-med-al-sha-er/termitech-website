@@ -28,15 +28,13 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const c = {
   en: {
     alt: 'Illustration of a timber panel that looks sound on the surface, with termite galleries hidden beneath it.',
-    hintMouse: 'Move the lens over the timber to see what lies beneath.',
-    hintTouch: 'Tap the timber to see what lies beneath.',
+    hint: 'Tap the timber to check for termites',
     scan: 'No activity here',
     hit: 'Termite activity',
   },
   ar: {
     alt: 'رسم توضيحي للوح خشبي يبدو سليماً من الخارج، بينما تختبئ تحته أنفاق النمل الأبيض.',
-    hintMouse: 'حرّك العدسة فوق الخشب لترى ما تحته.',
-    hintTouch: 'المس الخشب لترى ما تحته.',
+    hint: 'المس الخشب للكشف عن النمل الأبيض',
     scan: 'لا يوجد نشاط هنا',
     hit: 'نشاط للنمل الأبيض',
   },
@@ -57,8 +55,7 @@ const beneath = beneathSvg.replace('<svg ', '<svg class="beneath" aria-hidden="t
     </p>
   </div>
   <figcaption>
-    <span class="hint hint--mouse">{c.hintMouse}</span>
-    <span class="hint hint--touch">{c.hintTouch}</span>
+    {c.hint}
   </figcaption>
 </figure>
 
@@ -208,16 +205,5 @@ const beneath = beneathSvg.replace('<svg ', '<svg class="beneath" aria-hidden="t
     padding-block-start: 0.7rem;
     font-size: var(--step--1);
     color: var(--ink-3);
-  }
-  .hint--touch {
-    display: none;
-  }
-  @media (hover: none) {
-    .hint--mouse {
-      display: none;
-    }
-    .hint--touch {
-      display: inline;
-    }
   }
 </style>
