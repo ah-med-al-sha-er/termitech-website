@@ -139,6 +139,8 @@ custom domain to re-trigger certificate issuance.
    schema.org data (LocalBusiness with its service catalogue, Service, FAQPage, BreadcrumbList).
    `robots.txt` welcomes search and AI crawlers by name, and `llms.txt` gives AI assistants a plain summary;
    both are generated from the site's data at build time.
+4. After each deployment the workflow sends the sitemap's pages to **IndexNow**, so Bing and the engines that share
+   it re-read them quickly. The key is the `.txt` file in `public/`; the same value is in `deploy.yml`.
 
 ### Step 8 — Quote requests from AI agents (optional)
 

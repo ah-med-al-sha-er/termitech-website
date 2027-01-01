@@ -8,6 +8,32 @@ export interface FaqGroup {
 
 export const FAQ: FaqGroup[] = [
   {
+    title: { en: 'Before you book', ar: 'قبل الحجز' },
+    items: [
+      {
+        q: { en: 'Is Termitech licensed by Dubai Municipality?', ar: 'هل تيرميتك مرخّصة من بلدية دبي؟' },
+        a: {
+          en: 'Yes. Dubai Municipality licenses us for general pest control and for termite control, which needs its own approval. The municipality publishes its list of licensed companies, and you can check any company by calling 800 900. Technicians should also carry a municipality ID card, so feel free to ask for it.',
+          ar: 'نعم، فنحن مرخّصون من بلدية دبي لمكافحة الحشرات عموماً ولمكافحة النمل الأبيض التي تتطلب موافقة خاصة. تنشر البلدية قائمة بالشركات المرخّصة، ويمكنك التحقق من أي شركة بالاتصال على 800900. كما يجب أن يحمل الفنيون بطاقة صادرة عن البلدية، ويحق لك أن تطلب الاطلاع عليها.',
+        },
+      },
+      {
+        q: { en: 'How can I tell if I have termites?', ar: 'كيف أعرف إن كان لديّ نمل أبيض؟' },
+        a: {
+          en: 'Look for mud tubes on walls or skirting, wood that sounds hollow when tapped, bubbling paint, and discarded wings near windows and doors. If you find any of these, leave them as they are and book an inspection, because they help us trace where the termites are coming from.',
+          ar: 'ابحث عن أنابيب طينية على الجدران أو الحواف السفلية، أو خشب يُصدر صوتاً أجوف عند النقر عليه، أو طلاء منتفخ، أو أجنحة متساقطة قرب النوافذ والأبواب. إن وجدت أياً منها فاتركه كما هو واحجز معاينة، لأنه يساعدنا على تتبّع مصدر النمل الأبيض.',
+        },
+      },
+      {
+        q: { en: 'Who arranges pest control in a rented home, the landlord or the tenant?', ar: 'من يتولى مكافحة الحشرات في المسكن المستأجر، المالك أم المستأجر؟' },
+        a: {
+          en: 'Check your tenancy contract first. In Dubai the landlord is responsible for maintenance unless the contract says otherwise, and many contracts do. We work with landlords, tenants and property managers.',
+          ar: 'راجع عقد الإيجار أولاً. ففي دبي يتحمل المالك أعمال الصيانة ما لم ينص العقد على خلاف ذلك، وهو أمر شائع في العقود. ونحن نعمل مع الملاك والمستأجرين وشركات إدارة العقارات.',
+        },
+      },
+    ],
+  },
+  {
     title: { en: 'Booking and visits', ar: 'الحجز والزيارات' },
     items: [
       {

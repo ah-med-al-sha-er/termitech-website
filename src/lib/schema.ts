@@ -5,6 +5,14 @@ import { SERVICES } from '../data/services';
 /** Phone numbers as plain text (the site displays them with non-breaking spaces). */
 const tel = (s: string) => s.replace(/\u00a0/g, ' ');
 
+/** Where the services are offered, for the business and for each service. */
+export const AREA_SERVED = [
+  { '@type': 'City', name: 'Dubai' },
+  { '@type': 'City', name: 'Abu Dhabi' },
+  { '@type': 'City', name: 'Sharjah' },
+  { '@type': 'Country', name: 'United Arab Emirates' },
+];
+
 /** The business as a short node, for pages that refer to it (services). */
 export function providerNode(lang: Lang) {
   return {
@@ -51,12 +59,13 @@ export function businessSchema(lang: Lang) {
       opens: CONTACT.hours.opens,
       closes: CONTACT.hours.closes,
     },
-    areaServed: [
-      { '@type': 'City', name: 'Dubai' },
-      { '@type': 'City', name: 'Abu Dhabi' },
-      { '@type': 'City', name: 'Sharjah' },
-      { '@type': 'Country', name: 'United Arab Emirates' },
-    ],
+    areaServed: AREA_SERVED,
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      name: lang === 'ar' ? 'ترخيص مكافحة الحشرات والنمل الأبيض' : 'Licence for general pest control and termite control',
+      recognizedBy: { '@type': 'GovernmentOrganization', name: lang === 'ar' ? 'بلدية دبي' : 'Dubai Municipality', url: 'https://www.dm.gov.ae/' },
+    },
     contactPoint: [
       {
         '@type': 'ContactPoint',

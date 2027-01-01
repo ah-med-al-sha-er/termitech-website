@@ -1,7 +1,7 @@
 /**
  * SERVICES — content for /services/ and each /services/<slug>/ page, in English and Arabic.
  * Source: Termitech 2025 presentation (treatment methods) and 2025 company profile.
- * No prices are published on the website: every enquiry leads to a quote.
+ * Never add prices here: every enquiry leads to a quote.
  * `method` holds the steps of a treatment; it is left empty where the page explains the work another way
  * (termite control has its own before/after-construction sections; cleaning is arranged through partners).
  */

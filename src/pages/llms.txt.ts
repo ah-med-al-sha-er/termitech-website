@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { SITE_URL, CONTACT, COMPANY, AGENTS } from '../config/site';
 import { SERVICES } from '../data/services';
 import { PESTS } from '../data/pests';
+import { FAQ } from '../data/faq';
 
 /** A plain summary of the site for AI assistants and agents (llmstxt.org), built from the same data as the pages. */
 const url = (path: string) => `${SITE_URL}${path}`;
@@ -18,6 +19,7 @@ export const GET: APIRoute = () => {
     `- WhatsApp: ${plain(CONTACT.whatsappLine.intl)} (https://wa.me/${CONTACT.whatsapp})`,
     `- Email: ${CONTACT.email}`,
     `- More than ${COMPANY.regularContractClients.replace('+', '')} contractors use Termitech regularly for pre-construction termite treatment, which comes with a warranty certificate.`,
+    '- Licensed by Dubai Municipality for general pest control and termite control, and also licensed in Abu Dhabi and Sharjah.',
     '- Languages: English and Arabic. The Arabic site is under /ar/.',
     '',
     '## Request a quote for someone',
@@ -41,6 +43,9 @@ export const GET: APIRoute = () => {
     '',
     ...PESTS.map((p) => `- [${p.name.en}](${url(`/guide/${p.slug}/`)}): ${p.summary.en}`),
     '',
+    '## Questions and answers',
+    '',
+    ...FAQ.flatMap((g) => g.items).flatMap((f) => [`**${f.q.en}** ${f.a.en}`, '']),
     '## Company',
     '',
     `- [About Termitech](${url('/about/')})`,

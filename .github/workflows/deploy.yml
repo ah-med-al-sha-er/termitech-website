@@ -48,3 +48,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      # Tells Bing and the other IndexNow engines which pages to re-read (Google does not take part; it uses the sitemap).
+      # The key is public by design: it only has to match /435ca1b3483191a217c864e2fb16ccda.txt.
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        env:
+          KEY: 435ca1b3483191a217c864e2fb16ccda
+        run: |
+          for i in $(seq 1 12); do
+            [ "$(curl -fsS "https://termitech.ae/$KEY.txt" || true)" = "$KEY" ] && break
+            sleep 10
+          done
+          curl -fsS https://termitech.ae/sitemap-0.xml | grep -oP '(?<=<loc>)[^<]+' > urls.txt
+          jq -Rn --arg key "$KEY" '{host: "termitech.ae", key: $key, urlList: [inputs]}' urls.txt > body.json
+          code=$(curl -sS -o reply.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "$(wc -l < urls.txt) pages sent, reply $code"; cat reply.txt
+          [ "$code" = 200 ] || [ "$code" = 202 ]

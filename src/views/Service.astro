@@ -12,7 +12,7 @@ import { SITE_URL } from '../config/site';
 import { SERVICES, type Service } from '../data/services';
 import { PESTS } from '../data/pests';
 import { waServiceHref } from '../lib/contact';
-import { breadcrumbSchema, providerNode } from '../lib/schema';
+import { AREA_SERVED, breadcrumbSchema, providerNode } from '../lib/schema';
 
 interface Props {
   lang: Lang;
@@ -57,6 +57,7 @@ const c = {
     },
     plateLabel: (n: string) => `Specimen drawing: ${n}`,
     waAbout: 'WhatsApp us',
+    area: 'Available in Dubai, Abu Dhabi, Sharjah and across the UAE.',
   },
   ar: {
     how: 'طريقة العمل',
@@ -73,6 +74,7 @@ const c = {
     },
     plateLabel: (n: string) => `رسم توضيحي: ${n}`,
     waAbout: 'راسلنا عبر واتساب',
+    area: 'متوفرة في دبي وأبوظبي والشارقة وسائر الإمارات.',
   },
 }[lang];
 
@@ -90,7 +92,7 @@ const serviceLd = {
   description: s.intro[lang],
   serviceType: s.name.en,
   provider: providerNode(lang),
-  areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+  areaServed: AREA_SERVED,
   url: new URL(href(lang, route), SITE_URL).href,
 };
 ---
@@ -124,6 +126,10 @@ const serviceLd = {
     <p class="head-note">
       <Icon name="clipboard" size={18} />
       <span>{u.quote}</span>
+    </p>
+    <p class="head-note">
+      <Icon name="pin" size={18} />
+      <span>{c.area}</span>
     </p>
     <div slot="aside">
       {
@@ -289,6 +295,9 @@ const serviceLd = {
     flex: none;
     color: var(--red);
     margin-block-start: 0.15rem;
+  }
+  .head-note + .head-note {
+    margin-block-start: var(--space-xs);
   }
   .icon-plate {
     display: grid;
